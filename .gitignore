@@ -96,3 +96,5 @@ new.html
 # preloader.js
 pp.png
 
+.vercel
+.env*
