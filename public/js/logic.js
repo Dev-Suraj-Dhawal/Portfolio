@@ -182,12 +182,11 @@ document.addEventListener('DOMContentLoaded', async function () {
 
             return `
         <article class="group relative flex flex-col h-full rounded-xl overflow-hidden bg-slate-900/75 backdrop-blur-md border border-white/10 hover:border-cyan-400/40 shadow-md hover:shadow-[0_10px_28px_-10px_rgba(6,182,212,0.3)] transition-all duration-300 hover:-translate-y-1">
-            <!-- Compact Media Header -->
-            <div class="relative h-32 sm:h-36 w-full overflow-hidden bg-slate-950 border-b border-white/10">
+            <!-- Responsive Media Header (preserves original image aspect ratio) -->
+            <div class="relative aspect-[16/10] w-full overflow-hidden bg-slate-950/95 border-b border-white/10 flex items-center justify-center">
                 ${p.thumb
-                    ? `<img src="${p.thumb}" alt="${p.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
-                       <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/10 to-transparent pointer-events-none"></div>`
-                    : `<div class="w-full h-full flex flex-col items-center justify-center gap-1.5 px-4 text-center bg-gradient-to-br from-cyan-950/70 via-slate-900 to-violet-950/70 group-hover:scale-105 transition-transform duration-500">
+                    ? `<img src="${p.thumb}" alt="${p.title}" loading="lazy" class="w-full h-full object-contain p-2 group-hover:scale-[1.03] transition-transform duration-500"/>`
+                    : `<div class="w-full h-full flex flex-col items-center justify-center gap-1.5 px-4 text-center bg-gradient-to-br from-cyan-950/70 via-slate-900 to-violet-950/70 group-hover:scale-[1.03] transition-transform duration-500">
                             <div class="w-10 h-10 rounded-lg bg-white/5 border border-cyan-400/30 flex items-center justify-center shadow-[0_0_16px_rgba(6,182,212,0.16)]">
                                 <i class="${p.icon} text-lg text-cyan-400"></i>
                             </div>
@@ -196,10 +195,10 @@ document.addEventListener('DOMContentLoaded', async function () {
                 }
 
                 <!-- Top Badges -->
-                <div class="absolute top-2.5 left-2.5 w-7 h-7 rounded-md bg-slate-900/85 backdrop-blur-md border border-white/15 flex items-center justify-center shadow">
+                <div class="absolute top-2 left-2 z-10 w-7 h-7 rounded-md bg-slate-900/85 backdrop-blur-md border border-white/15 flex items-center justify-center shadow">
                     <i class="${p.icon} text-xs text-cyan-400"></i>
                 </div>
-                <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-wide bg-slate-900/85 backdrop-blur-md border border-white/15 text-cyan-300">
+                <span class="absolute top-2 right-2 z-10 px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-wide bg-slate-900/85 backdrop-blur-md border border-white/15 text-cyan-300">
                     ${primaryTag}
                 </span>
             </div>
