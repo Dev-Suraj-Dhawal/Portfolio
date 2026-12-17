@@ -182,8 +182,13 @@ document.addEventListener('DOMContentLoaded', async function () {
             </div>
 
             <!-- Thumbnail -->
-            <!-- <img src="${p.thumb}" alt="${p.title}" class="w-full h-40 object-cover rounded-md"/> -->
-            <img src="${p.thumb}" alt="${p.title}" class="project-thumb w-full rounded-md"/>
+            ${p.thumb
+                ? `<img src="${p.thumb}" alt="${p.title}" class="project-thumb w-full rounded-md"/>`
+                : `<div class="project-thumb w-full rounded-md flex flex-col items-center justify-center gap-2 px-4 text-center bg-gradient-to-br from-slate-900 via-slate-800/90 to-slate-900 border border-white/10">
+                        <i class="${p.icon} text-3xl text-cyan-400/90"></i>
+                        <span class="text-sm font-semibold tracking-wide text-slate-100">${p.title}</span>
+                   </div>`
+            }
 
 
             <!-- Description -->
