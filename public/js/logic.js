@@ -181,51 +181,51 @@ document.addEventListener('DOMContentLoaded', async function () {
             const primaryTag = Array.isArray(p.tags) && p.tags.length ? p.tags[0] : 'Project';
 
             return `
-        <article class="doom-card group relative flex flex-col h-full rounded-2xl p-[1.5px] overflow-hidden bg-gradient-to-b from-emerald-500/25 via-slate-800/70 to-cyan-500/20 transition-all duration-300 hover:-translate-y-1 shadow-[0_12px_34px_-12px_rgba(0,0,0,0.9)] hover:shadow-[0_16px_40px_-10px_rgba(16,185,129,0.32)]"
+        <article class="doom-card group relative flex flex-col h-full rounded-2xl p-[1.5px] overflow-hidden bg-gradient-to-b from-cyan-400/25 via-slate-700/50 to-violet-400/25 transition-all duration-300 hover:-translate-y-1 shadow-[0_12px_34px_-12px_rgba(3,8,22,0.85)] hover:shadow-[0_16px_40px_-10px_rgba(6,182,212,0.28)]"
                  style="--x: 50%; --y: 50%;">
             <!-- 21st.dev Cursor-Tracking Astronomic Aurora Outer Bezel -->
             <div class="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                 style="background: radial-gradient(300px circle at var(--x) var(--y), rgba(52, 211, 153, 0.95), rgba(34, 211, 238, 0.4) 42%, transparent 72%);"></div>
+                 style="background: radial-gradient(300px circle at var(--x) var(--y), rgba(6, 182, 212, 0.9), rgba(167, 139, 250, 0.45) 42%, transparent 72%);"></div>
 
-            <!-- Inner Deep-Space Obsidian Shell -->
-            <div class="relative z-10 flex flex-col h-full w-full rounded-[15px] bg-[#070A0F] overflow-hidden">
+            <!-- Inner Midnight-Navy Shell (elevated from site #071026) -->
+            <div class="relative z-10 flex flex-col h-full w-full rounded-[15px] bg-[#0B1734]/95 backdrop-blur-md overflow-hidden">
                 <!-- Subtle Astronomic Starfield Texture -->
                 <div class="pointer-events-none absolute inset-0 opacity-35 group-hover:opacity-65 transition-opacity duration-500"
-                     style="background-image: radial-gradient(1px 1px at 18% 22%, rgba(167, 243, 208, 0.55) 50%, transparent 100%), radial-gradient(1px 1px at 78% 16%, rgba(103, 232, 249, 0.5) 50%, transparent 100%), radial-gradient(1.5px 1.5px at 88% 64%, rgba(52, 211, 153, 0.45) 50%, transparent 100%), radial-gradient(1px 1px at 32% 84%, rgba(226, 232, 240, 0.4) 50%, transparent 100%);"></div>
+                     style="background-image: radial-gradient(1px 1px at 18% 22%, rgba(103, 232, 249, 0.6) 50%, transparent 100%), radial-gradient(1px 1px at 78% 16%, rgba(196, 181, 253, 0.55) 50%, transparent 100%), radial-gradient(1.5px 1.5px at 88% 64%, rgba(6, 182, 212, 0.5) 50%, transparent 100%), radial-gradient(1px 1px at 32% 84%, rgba(226, 232, 240, 0.4) 50%, transparent 100%);"></div>
 
                 <!-- Rotating Orbital Rings -->
-                <div class="pointer-events-none absolute -top-12 -right-12 w-36 h-36 rounded-full border border-dashed border-emerald-400/20 group-hover:border-emerald-400/40 animate-[spin_28s_linear_infinite] transition-colors">
-                    <span class="absolute top-2 left-5 w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+                <div class="pointer-events-none absolute -top-12 -right-12 w-36 h-36 rounded-full border border-dashed border-cyan-400/20 group-hover:border-cyan-400/40 animate-[spin_28s_linear_infinite] transition-colors">
+                    <span class="absolute top-2 left-5 w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_#06b6d4]"></span>
                 </div>
-                <div class="pointer-events-none absolute -top-8 -right-8 w-24 h-24 rounded-full border border-cyan-400/10"></div>
+                <div class="pointer-events-none absolute -top-8 -right-8 w-24 h-24 rounded-full border border-violet-400/15"></div>
 
                 <!-- 21st.dev Cursor-Tracking Inner Nebula Spotlight -->
                 <div class="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                     style="background: radial-gradient(340px circle at var(--x) var(--y), rgba(16, 185, 129, 0.14), rgba(6, 182, 212, 0.05) 45%, transparent 65%);"></div>
+                     style="background: radial-gradient(340px circle at var(--x) var(--y), rgba(6, 182, 212, 0.14), rgba(167, 139, 250, 0.06) 45%, transparent 65%);"></div>
 
                 <!-- Card Header: Octagon Emblem + Title & Category -->
                 <div class="relative z-10 p-3.5 sm:p-4 pb-0 flex items-center gap-3.5">
-                    <!-- Octagon Outer Emerald-Steel Border -->
-                    <div class="relative shrink-0 w-14 h-14 sm:w-16 sm:h-16 p-[1.5px] bg-gradient-to-br from-emerald-400/70 via-slate-600/60 to-emerald-500/40 group-hover:from-emerald-300 group-hover:to-teal-400 transition-all duration-300 shadow-[0_0_16px_rgba(16,185,129,0.2)]"
+                    <!-- Octagon Outer Cyan-Violet Border -->
+                    <div class="relative shrink-0 w-14 h-14 sm:w-16 sm:h-16 p-[1.5px] bg-gradient-to-br from-cyan-400/70 via-slate-500/50 to-violet-400/55 group-hover:from-cyan-300 group-hover:to-violet-400 transition-all duration-300 shadow-[0_0_16px_rgba(6,182,212,0.2)]"
                          style="clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);">
-                        <!-- Octagon Inner Obsidian Well -->
-                        <div class="w-full h-full bg-[#06080B] flex items-center justify-center overflow-hidden"
+                        <!-- Octagon Inner Deep-Navy Well -->
+                        <div class="w-full h-full bg-[#060E21] flex items-center justify-center overflow-hidden"
                              style="clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);">
                             ${p.thumb
                                 ? `<img src="${p.thumb}" alt="${p.title}" loading="lazy" class="w-full h-full object-contain p-1.5 group-hover:scale-105 transition-transform duration-300"/>`
-                                : `<i class="${p.icon} text-xl sm:text-2xl text-emerald-400 group-hover:text-emerald-300 transition-colors"></i>`
+                                : `<i class="${p.icon} text-xl sm:text-2xl text-cyan-400 group-hover:text-cyan-300 transition-colors"></i>`
                             }
                         </div>
                     </div>
 
                     <div class="min-w-0 flex-1">
                         <div class="flex items-center justify-between gap-2 mb-1">
-                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-wider uppercase bg-emerald-500/10 border border-emerald-400/30 text-emerald-300">
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-wider uppercase bg-cyan-500/10 border border-cyan-400/30 text-cyan-300">
                                 <i class="${p.icon} text-[9px]"></i>
                                 ${primaryTag}
                             </span>
                         </div>
-                        <h4 class="text-sm sm:text-base font-bold tracking-tight text-slate-100 group-hover:text-emerald-300 transition-colors line-clamp-2 leading-snug">
+                        <h4 class="text-sm sm:text-base font-bold tracking-tight text-slate-100 group-hover:text-cyan-300 transition-colors line-clamp-2 leading-snug">
                             ${p.title}
                         </h4>
                     </div>
@@ -233,25 +233,25 @@ document.addEventListener('DOMContentLoaded', async function () {
 
                 <!-- Card Body -->
                 <div class="relative z-10 p-3.5 sm:p-4 pt-3 flex flex-col flex-1">
-                    <p class="text-xs text-slate-400 leading-snug line-clamp-2">
+                    <p class="text-xs text-slate-300/85 leading-snug line-clamp-2">
                         ${p.desc}
                     </p>
 
                     <!-- Tech Stack Pills -->
                     ${visibleTech.length
                         ? `<div class="mt-2.5 flex flex-wrap gap-1">
-                            ${visibleTech.map(t => `<span class="px-1.5 py-0.5 text-[10px] font-medium rounded bg-slate-800/80 border border-slate-700/80 text-slate-300">${t}</span>`).join('')}
-                            ${extraTechCount > 0 ? `<span class="px-1.5 py-0.5 text-[10px] font-medium rounded bg-emerald-500/10 border border-emerald-400/30 text-emerald-300">+${extraTechCount}</span>` : ''}
+                            ${visibleTech.map(t => `<span class="px-1.5 py-0.5 text-[10px] font-medium rounded bg-white/5 border border-white/10 text-slate-200">${t}</span>`).join('')}
+                            ${extraTechCount > 0 ? `<span class="px-1.5 py-0.5 text-[10px] font-medium rounded bg-cyan-500/10 border border-cyan-400/30 text-cyan-300">+${extraTechCount}</span>` : ''}
                            </div>`
                         : ''
                     }
 
                     <!-- Action Footer -->
-                    <div class="mt-auto pt-2.5 mt-3 border-t border-emerald-500/15 flex items-center justify-between gap-2 flex-wrap">
+                    <div class="mt-auto pt-2.5 mt-3 border-t border-white/10 flex items-center justify-between gap-2 flex-wrap">
                         <div class="flex items-center gap-1.5">
                             ${p.website
                                 ? `<a href="${p.website}" target="_blank" rel="noopener noreferrer"
-                                      class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-gradient-to-r from-emerald-500 via-emerald-400 to-teal-300 text-slate-950 font-bold text-xs hover:brightness-110 shadow-[0_0_12px_rgba(16,185,129,0.28)] transition">
+                                      class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-gradient-to-r from-[#06b6d4] to-[#a78bfa] text-slate-950 font-bold text-xs hover:brightness-110 shadow-[0_0_12px_rgba(6,182,212,0.28)] transition">
                                       <span>Live Demo</span>
                                       <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
                                    </a>`
@@ -259,7 +259,7 @@ document.addEventListener('DOMContentLoaded', async function () {
                             }
                             ${p.link
                                 ? `<a href="${p.link}" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository for ${p.title}"
-                                      class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-slate-800/80 border border-slate-700 text-slate-200 text-xs hover:border-emerald-400/40 hover:text-emerald-300 transition">
+                                      class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-white/5 border border-white/10 text-slate-200 text-xs hover:border-cyan-400/40 hover:text-cyan-300 transition">
                                       <i class="fa-brands fa-github"></i>
                                       <span class="hidden sm:inline">Code</span>
                                    </a>`
@@ -268,7 +268,7 @@ document.addEventListener('DOMContentLoaded', async function () {
                         </div>
 
                         <button data-id="${p.id}"
-                            class="openProj inline-flex items-center gap-1 px-2 py-1 rounded-md border border-slate-700/80 text-slate-300 text-xs hover:text-emerald-300 hover:border-emerald-400/45 hover:bg-emerald-500/10 transition cursor-pointer">
+                            class="openProj inline-flex items-center gap-1 px-2 py-1 rounded-md border border-white/10 text-slate-300 text-xs hover:text-cyan-300 hover:border-cyan-400/45 hover:bg-cyan-500/10 transition cursor-pointer">
                             <span>Details</span>
                         </button>
                     </div>
@@ -351,8 +351,8 @@ document.addEventListener('DOMContentLoaded', async function () {
             filtersEl.innerHTML = allTags.map((tag, idx) => `
                 <button data-tag="${tag.toLowerCase()}"
                     class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all cursor-pointer border ${idx === 0
-                        ? 'bg-emerald-500/15 border-emerald-400/50 text-emerald-300 shadow-[0_0_12px_rgba(16,185,129,0.25)]'
-                        : 'bg-[#0B0D12]/80 border-slate-700/80 text-slate-300 hover:border-emerald-400/35 hover:text-white'}">
+                        ? 'bg-cyan-500/15 border-cyan-400/50 text-cyan-300 shadow-[0_0_12px_rgba(6,182,212,0.22)]'
+                        : 'bg-[#0B1734]/85 border-white/10 text-slate-300 hover:border-cyan-400/35 hover:text-white'}">
                     ${tag}
                 </button>`).join('');
         }
@@ -607,9 +607,9 @@ document.addEventListener('DOMContentLoaded', async function () {
             const btn = e.target.closest('button[data-tag]');
             if (!btn) return;
             document.querySelectorAll('#projectFilters button').forEach(b => {
-                b.className = 'px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all cursor-pointer border bg-[#0B0D12]/80 border-slate-700/80 text-slate-300 hover:border-emerald-400/35 hover:text-white';
+                b.className = 'px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all cursor-pointer border bg-[#0B1734]/85 border-white/10 text-slate-300 hover:border-cyan-400/35 hover:text-white';
             });
-            btn.className = 'px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all cursor-pointer border bg-emerald-500/15 border-emerald-400/50 text-emerald-300 shadow-[0_0_12px_rgba(16,185,129,0.25)]';
+            btn.className = 'px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all cursor-pointer border bg-cyan-500/15 border-cyan-400/50 text-cyan-300 shadow-[0_0_12px_rgba(6,182,212,0.22)]';
             renderProjects(btn.dataset.tag);
         });
 
