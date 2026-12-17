@@ -206,6 +206,173 @@
         "HTML",
         "CSS"
       ]
+    },
+    {
+      "id": 7,
+      "title": "Aether – Global Intelligence Dashboard",
+      "icon": "fa-solid fa-globe",
+      "tags": [
+        "Web App",
+        "AI",
+        "React",
+        "JavaScript"
+      ],
+      "desc": "Progressive Web App (PWA) aggregating real-time intelligence from GitHub, Wikipedia, Hacker News, arXiv, and DEV.to.",
+      "link": "https://github.com/Dev-Suraj-Dhawal/aether",
+      "website": "https://aether-search.vercel.app",
+      "tech": [
+        "React 19",
+        "Vite",
+        "Workbox",
+        "PWA",
+        "JavaScript"
+      ]
+    },
+    {
+      "id": 8,
+      "title": "LogicBench – Digital Logic Simulator",
+      "icon": "fa-solid fa-microchip",
+      "tags": [
+        "Web App",
+        "Tool",
+        "JavaScript"
+      ],
+      "desc": "Interactive web-based digital logic gate and circuit workbench simulator for visual circuit prototyping and testing.",
+      "link": "https://github.com/Dev-Suraj-Dhawal/logic-sim-portfolio",
+      "website": "https://logicbench.netlify.app/",
+      "tech": [
+        "JavaScript",
+        "HTML",
+        "CSS"
+      ]
+    },
+    {
+      "id": 9,
+      "title": "UltraRec – In-Browser Screen Recorder",
+      "icon": "fa-solid fa-video",
+      "tags": [
+        "Web App",
+        "Tool",
+        "TypeScript"
+      ],
+      "desc": "Blazing-fast, 100% in-browser screen recorder with FFmpeg.wasm MP4/WebM export. No uploads, no server.",
+      "link": "https://github.com/Dev-Suraj-Dhawal/UltraRec",
+      "website": "https://ultrarec.vercel.app",
+      "tech": [
+        "TypeScript",
+        "FFmpeg.wasm",
+        "WebRTC"
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Solana NeuroShield",
+      "icon": "fa-solid fa-shield-halved",
+      "tags": [
+        "Web App",
+        "AI",
+        "TypeScript"
+      ],
+      "desc": "Autonomous AI pre-execution firewall, threat sentinel, and instant gasless micro-payments on Solana.",
+      "link": "https://github.com/Dev-Suraj-Dhawal/solana-neuroshield",
+      "website": "https://dev-suraj-dhawal.github.io/solana-neuroshield/",
+      "tech": [
+        "TypeScript",
+        "Solana",
+        "AI"
+      ]
+    },
+    {
+      "id": 11,
+      "title": "Ghost in the Machine",
+      "icon": "fa-solid fa-terminal",
+      "tags": [
+        "Web App",
+        "AI",
+        "TypeScript"
+      ],
+      "desc": "Offline spectral terminal, possessed shell, and Día de los Muertos living ofrenda powered by open-source AI.",
+      "link": "https://github.com/Dev-Suraj-Dhawal/ghost-in-the-machine",
+      "website": "https://ghost-in-the-machine-kappa.vercel.app",
+      "tech": [
+        "TypeScript",
+        "AI",
+        "Web"
+      ]
+    },
+    {
+      "id": 12,
+      "title": "SlothFlow",
+      "icon": "fa-solid fa-wand-magic-sparkles",
+      "tags": [
+        "Web App",
+        "AI",
+        "TypeScript"
+      ],
+      "desc": "Slow & Steady open-source AI suite built for Hacktoberfest 2026.",
+      "link": "https://github.com/Dev-Suraj-Dhawal/slothflow",
+      "website": "https://slothflow-six.vercel.app",
+      "tech": [
+        "TypeScript",
+        "AI",
+        "Web"
+      ]
+    },
+    {
+      "id": 13,
+      "title": "OpenReview AI",
+      "icon": "fa-solid fa-magnifying-glass-chart",
+      "tags": [
+        "Web App",
+        "AI",
+        "HTML"
+      ],
+      "desc": "AI-powered review and analysis web application.",
+      "link": "https://github.com/Dev-Suraj-Dhawal/openreview-ai",
+      "website": "https://openreview-ai.vercel.app",
+      "tech": [
+        "HTML",
+        "JavaScript",
+        "AI"
+      ]
+    },
+    {
+      "id": 14,
+      "title": "TerraForge Studio",
+      "icon": "fa-solid fa-mountain-sun",
+      "tags": [
+        "Web App",
+        "Tool",
+        "JavaScript"
+      ],
+      "desc": "Interactive web-based terrain and environment generation studio.",
+      "link": "https://github.com/Dev-Suraj-Dhawal/terraforge-studio",
+      "website": "https://terraforge-studio.vercel.app",
+      "tech": [
+        "JavaScript",
+        "WebGL",
+        "HTML"
+      ]
+    },
+    {
+      "id": 15,
+      "title": "3D Portfolio Pro",
+      "icon": "fa-solid fa-cubes",
+      "tags": [
+        "Web",
+        "JavaScript",
+        "HTML"
+      ],
+      "desc": "3D interactive portfolio built with Three.js particle background, GSAP ScrollTrigger parallax, and horizontal project scroll.",
+      "link": "https://github.com/Dev-Suraj-Dhawal/3d-portfolio-pro",
+      "website": "https://replicaportfolio.netlify.app/",
+      "tech": [
+        "Three.js",
+        "GSAP",
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ]
     }
   ],
   "experience": [
