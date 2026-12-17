@@ -181,62 +181,62 @@ document.addEventListener('DOMContentLoaded', async function () {
             const primaryTag = Array.isArray(p.tags) && p.tags.length ? p.tags[0] : 'Project';
 
             return `
-        <article class="group relative flex flex-col h-full rounded-2xl overflow-hidden bg-slate-900/75 backdrop-blur-md border border-white/10 hover:border-cyan-400/40 shadow-lg hover:shadow-[0_14px_38px_-12px_rgba(6,182,212,0.32)] transition-all duration-300 hover:-translate-y-1.5">
-            <!-- 16:9 Media Header -->
-            <div class="relative aspect-video w-full overflow-hidden bg-slate-950 border-b border-white/10">
+        <article class="group relative flex flex-col h-full rounded-xl overflow-hidden bg-slate-900/75 backdrop-blur-md border border-white/10 hover:border-cyan-400/40 shadow-md hover:shadow-[0_10px_28px_-10px_rgba(6,182,212,0.3)] transition-all duration-300 hover:-translate-y-1">
+            <!-- Compact Media Header -->
+            <div class="relative h-32 sm:h-36 w-full overflow-hidden bg-slate-950 border-b border-white/10">
                 ${p.thumb
                     ? `<img src="${p.thumb}" alt="${p.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
-                       <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/15 to-transparent pointer-events-none"></div>`
-                    : `<div class="w-full h-full flex flex-col items-center justify-center gap-2.5 px-5 text-center bg-gradient-to-br from-cyan-950/70 via-slate-900 to-violet-950/70 group-hover:scale-105 transition-transform duration-500">
-                            <div class="w-12 h-12 rounded-xl bg-white/5 border border-cyan-400/30 flex items-center justify-center shadow-[0_0_20px_rgba(6,182,212,0.18)]">
-                                <i class="${p.icon} text-2xl text-cyan-400"></i>
+                       <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/10 to-transparent pointer-events-none"></div>`
+                    : `<div class="w-full h-full flex flex-col items-center justify-center gap-1.5 px-4 text-center bg-gradient-to-br from-cyan-950/70 via-slate-900 to-violet-950/70 group-hover:scale-105 transition-transform duration-500">
+                            <div class="w-10 h-10 rounded-lg bg-white/5 border border-cyan-400/30 flex items-center justify-center shadow-[0_0_16px_rgba(6,182,212,0.16)]">
+                                <i class="${p.icon} text-lg text-cyan-400"></i>
                             </div>
-                            <span class="text-xs sm:text-sm font-semibold tracking-wide text-slate-100 line-clamp-1">${p.title}</span>
+                            <span class="text-xs font-semibold tracking-wide text-slate-100 line-clamp-1">${p.title}</span>
                        </div>`
                 }
 
                 <!-- Top Badges -->
-                <div class="absolute top-3 left-3 w-8 h-8 rounded-lg bg-slate-900/85 backdrop-blur-md border border-white/15 flex items-center justify-center shadow-md">
-                    <i class="${p.icon} text-sm text-cyan-400"></i>
+                <div class="absolute top-2.5 left-2.5 w-7 h-7 rounded-md bg-slate-900/85 backdrop-blur-md border border-white/15 flex items-center justify-center shadow">
+                    <i class="${p.icon} text-xs text-cyan-400"></i>
                 </div>
-                <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full text-[11px] font-semibold tracking-wide bg-slate-900/85 backdrop-blur-md border border-white/15 text-cyan-300">
+                <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-wide bg-slate-900/85 backdrop-blur-md border border-white/15 text-cyan-300">
                     ${primaryTag}
                 </span>
             </div>
 
             <!-- Card Body -->
-            <div class="p-4 sm:p-5 flex flex-col flex-1">
-                <h4 class="text-base sm:text-lg font-bold text-white group-hover:text-cyan-300 transition-colors line-clamp-1">
+            <div class="p-3.5 sm:p-4 flex flex-col flex-1">
+                <h4 class="text-sm sm:text-base font-bold text-white group-hover:text-cyan-300 transition-colors line-clamp-1">
                     ${p.title}
                 </h4>
 
-                <p class="text-xs sm:text-sm text-slate-300/90 mt-2 leading-relaxed line-clamp-3">
+                <p class="text-xs text-slate-300/90 mt-1.5 leading-snug line-clamp-2">
                     ${p.desc}
                 </p>
 
                 <!-- Tech Stack Pills -->
                 ${visibleTech.length
-                    ? `<div class="mt-3 flex flex-wrap gap-1.5">
-                        ${visibleTech.map(t => `<span class="px-2 py-0.5 text-[11px] font-medium rounded-full bg-white/5 border border-white/10 text-slate-200">${t}</span>`).join('')}
-                        ${extraTechCount > 0 ? `<span class="px-2 py-0.5 text-[11px] font-medium rounded-full bg-cyan-500/10 border border-cyan-400/20 text-cyan-300">+${extraTechCount}</span>` : ''}
+                    ? `<div class="mt-2.5 flex flex-wrap gap-1">
+                        ${visibleTech.map(t => `<span class="px-1.5 py-0.5 text-[10px] font-medium rounded bg-white/5 border border-white/10 text-slate-200">${t}</span>`).join('')}
+                        ${extraTechCount > 0 ? `<span class="px-1.5 py-0.5 text-[10px] font-medium rounded bg-cyan-500/10 border border-cyan-400/20 text-cyan-300">+${extraTechCount}</span>` : ''}
                        </div>`
                     : ''
                 }
 
                 <!-- Action Footer -->
-                <div class="mt-auto pt-4 mt-4 border-t border-white/10 flex items-center justify-between gap-2 flex-wrap">
-                    <div class="flex items-center gap-2">
+                <div class="mt-auto pt-2.5 mt-3 border-t border-white/10 flex items-center justify-between gap-2 flex-wrap">
+                    <div class="flex items-center gap-1.5">
                         ${p.website
                             ? `<a href="${p.website}" target="_blank" rel="noopener noreferrer"
-                                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-[#06b6d4] to-[#a78bfa] text-slate-950 font-semibold text-xs sm:text-sm hover:brightness-110 transition">
+                                  class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-gradient-to-r from-[#06b6d4] to-[#a78bfa] text-slate-950 font-semibold text-xs hover:brightness-110 transition">
                                   <span>Live Demo</span>
-                                  <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+                                  <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
                                </a>`
                             : ''
                         }
                         ${p.link
                             ? `<a href="${p.link}" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository for ${p.title}"
-                                  class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/5 border border-white/10 text-slate-200 text-xs sm:text-sm hover:bg-white/10 hover:border-white/20 transition">
+                                  class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-white/5 border border-white/10 text-slate-200 text-xs hover:bg-white/10 hover:border-white/20 transition">
                                   <i class="fa-brands fa-github"></i>
                                   <span class="hidden sm:inline">Code</span>
                                </a>`
@@ -245,7 +245,7 @@ document.addEventListener('DOMContentLoaded', async function () {
                     </div>
 
                     <button data-id="${p.id}"
-                        class="openProj inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-white/10 text-slate-300 text-xs sm:text-sm hover:text-cyan-300 hover:border-cyan-400/40 hover:bg-cyan-500/10 transition cursor-pointer">
+                        class="openProj inline-flex items-center gap-1 px-2 py-1 rounded-md border border-white/10 text-slate-300 text-xs hover:text-cyan-300 hover:border-cyan-400/40 hover:bg-cyan-500/10 transition cursor-pointer">
                         <span>Details</span>
                     </button>
                 </div>
