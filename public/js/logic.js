@@ -202,34 +202,37 @@ document.addEventListener('DOMContentLoaded', async function () {
                 <span class="pointer-events-none absolute bottom-1.5 left-1.5 w-2.5 h-2.5 border-b border-l border-emerald-400/45 group-hover:border-emerald-300 transition-colors z-20"></span>
                 <span class="pointer-events-none absolute bottom-1.5 right-1.5 w-2.5 h-2.5 border-b border-r border-emerald-400/45 group-hover:border-emerald-300 transition-colors z-20"></span>
 
-                <!-- Responsive Media Header (preserves original image aspect ratio) -->
-                <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#06080B] border-b border-emerald-500/15 flex items-center justify-center">
-                    ${p.thumb
-                        ? `<img src="${p.thumb}" alt="${p.title}" loading="lazy" class="w-full h-full object-contain p-2.5 group-hover:scale-[1.03] transition-transform duration-500"/>`
-                        : `<div class="w-full h-full flex flex-col items-center justify-center gap-1.5 px-4 text-center bg-gradient-to-br from-[#0D1F17] via-[#0B0D12] to-[#111916] group-hover:scale-[1.03] transition-transform duration-500">
-                                <div class="w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-400/35 flex items-center justify-center shadow-[0_0_18px_rgba(16,185,129,0.22)]">
-                                    <i class="${p.icon} text-lg text-emerald-400"></i>
-                                </div>
-                                <span class="text-xs font-semibold tracking-wider uppercase text-slate-200 line-clamp-1">${p.title}</span>
-                           </div>`
-                    }
-
-                    <!-- Top Badges -->
-                    <div class="absolute top-2.5 left-2.5 z-10 w-7 h-7 rounded-md bg-[#0B0D12]/90 backdrop-blur-md border border-emerald-400/30 flex items-center justify-center shadow">
-                        <i class="${p.icon} text-xs text-emerald-400"></i>
+                <!-- Card Header: Octagon Emblem + Title & Category -->
+                <div class="relative z-10 p-3.5 sm:p-4 pb-0 flex items-center gap-3.5">
+                    <!-- Octagon Outer Emerald-Steel Border -->
+                    <div class="relative shrink-0 w-14 h-14 sm:w-16 sm:h-16 p-[1.5px] bg-gradient-to-br from-emerald-400/70 via-slate-600/60 to-emerald-500/40 group-hover:from-emerald-300 group-hover:to-teal-400 transition-all duration-300 shadow-[0_0_16px_rgba(16,185,129,0.2)]"
+                         style="clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);">
+                        <!-- Octagon Inner Obsidian Well -->
+                        <div class="w-full h-full bg-[#06080B] flex items-center justify-center overflow-hidden"
+                             style="clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);">
+                            ${p.thumb
+                                ? `<img src="${p.thumb}" alt="${p.title}" loading="lazy" class="w-full h-full object-contain p-1.5 group-hover:scale-105 transition-transform duration-300"/>`
+                                : `<i class="${p.icon} text-xl sm:text-2xl text-emerald-400 group-hover:text-emerald-300 transition-colors"></i>`
+                            }
+                        </div>
                     </div>
-                    <span class="absolute top-2.5 right-2.5 z-10 px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-wider uppercase bg-[#0B0D12]/90 backdrop-blur-md border border-emerald-400/30 text-emerald-300">
-                        ${primaryTag}
-                    </span>
+
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-wider uppercase bg-emerald-500/10 border border-emerald-400/30 text-emerald-300">
+                                <i class="${p.icon} text-[9px]"></i>
+                                ${primaryTag}
+                            </span>
+                        </div>
+                        <h4 class="text-sm sm:text-base font-bold tracking-tight text-slate-100 group-hover:text-emerald-300 transition-colors line-clamp-2 leading-snug">
+                            ${p.title}
+                        </h4>
+                    </div>
                 </div>
 
                 <!-- Card Body -->
-                <div class="relative z-10 p-3.5 sm:p-4 flex flex-col flex-1">
-                    <h4 class="text-sm sm:text-base font-bold tracking-tight text-slate-100 group-hover:text-emerald-300 transition-colors line-clamp-1">
-                        ${p.title}
-                    </h4>
-
-                    <p class="text-xs text-slate-400 mt-1.5 leading-snug line-clamp-2">
+                <div class="relative z-10 p-3.5 sm:p-4 pt-3 flex flex-col flex-1">
+                    <p class="text-xs text-slate-400 leading-snug line-clamp-2">
                         ${p.desc}
                     </p>
 
