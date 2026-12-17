@@ -172,75 +172,88 @@ document.addEventListener('DOMContentLoaded', async function () {
 
         const filtered = (tag === 'all')
             ? DATA.projects
-            : DATA.projects.filter(p => p.tags.some(t => t.toLowerCase() === tag)); // Case-insensitive check
-        grid.innerHTML = filtered.map(p => `
-        <div class="glass p-4 rounded-lg hover:scale-105 transition-transform duration-300 relative">
-            
-            <!-- ICON on top -->
-            <div class="absolute -top-4 left-4 bg-slate-800 p-2 rounded-full shadow-lg">
-                <i class="${p.icon} text-xl text-cyan-400"></i>
+            : DATA.projects.filter(p => p.tags.some(t => t.toLowerCase() === tag));
+
+        grid.innerHTML = filtered.map(p => {
+            const techList = Array.isArray(p.tech) ? p.tech : [];
+            const visibleTech = techList.slice(0, 3);
+            const extraTechCount = techList.length - visibleTech.length;
+            const primaryTag = Array.isArray(p.tags) && p.tags.length ? p.tags[0] : 'Project';
+
+            return `
+        <article class="group relative flex flex-col h-full rounded-2xl overflow-hidden bg-slate-900/75 backdrop-blur-md border border-white/10 hover:border-cyan-400/40 shadow-lg hover:shadow-[0_14px_38px_-12px_rgba(6,182,212,0.32)] transition-all duration-300 hover:-translate-y-1.5">
+            <!-- 16:9 Media Header -->
+            <div class="relative aspect-video w-full overflow-hidden bg-slate-950 border-b border-white/10">
+                ${p.thumb
+                    ? `<img src="${p.thumb}" alt="${p.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
+                       <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/15 to-transparent pointer-events-none"></div>`
+                    : `<div class="w-full h-full flex flex-col items-center justify-center gap-2.5 px-5 text-center bg-gradient-to-br from-cyan-950/70 via-slate-900 to-violet-950/70 group-hover:scale-105 transition-transform duration-500">
+                            <div class="w-12 h-12 rounded-xl bg-white/5 border border-cyan-400/30 flex items-center justify-center shadow-[0_0_20px_rgba(6,182,212,0.18)]">
+                                <i class="${p.icon} text-2xl text-cyan-400"></i>
+                            </div>
+                            <span class="text-xs sm:text-sm font-semibold tracking-wide text-slate-100 line-clamp-1">${p.title}</span>
+                       </div>`
+                }
+
+                <!-- Top Badges -->
+                <div class="absolute top-3 left-3 w-8 h-8 rounded-lg bg-slate-900/85 backdrop-blur-md border border-white/15 flex items-center justify-center shadow-md">
+                    <i class="${p.icon} text-sm text-cyan-400"></i>
+                </div>
+                <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full text-[11px] font-semibold tracking-wide bg-slate-900/85 backdrop-blur-md border border-white/15 text-cyan-300">
+                    ${primaryTag}
+                </span>
             </div>
 
-            <!-- Thumbnail -->
-            ${p.thumb
-                ? `<img src="${p.thumb}" alt="${p.title}" class="project-thumb w-full rounded-md"/>`
-                : `<div class="project-thumb w-full rounded-md flex flex-col items-center justify-center gap-2 px-4 text-center bg-gradient-to-br from-slate-900 via-slate-800/90 to-slate-900 border border-white/10">
-                        <i class="${p.icon} text-3xl text-cyan-400/90"></i>
-                        <span class="text-sm font-semibold tracking-wide text-slate-100">${p.title}</span>
-                   </div>`
-            }
+            <!-- Card Body -->
+            <div class="p-4 sm:p-5 flex flex-col flex-1">
+                <h4 class="text-base sm:text-lg font-bold text-white group-hover:text-cyan-300 transition-colors line-clamp-1">
+                    ${p.title}
+                </h4>
 
+                <p class="text-xs sm:text-sm text-slate-300/90 mt-2 leading-relaxed line-clamp-3">
+                    ${p.desc}
+                </p>
 
-            <!-- Description -->
-            <!-- <p class="text-sm text-slate-300 mt-3 h-10 text-wrap">${p.desc}</p> -->
-            <p class="project-desc text-sm text-slate-300 mt-3 text-wrap">${p.desc}</p>
+                <!-- Tech Stack Pills -->
+                ${visibleTech.length
+                    ? `<div class="mt-3 flex flex-wrap gap-1.5">
+                        ${visibleTech.map(t => `<span class="px-2 py-0.5 text-[11px] font-medium rounded-full bg-white/5 border border-white/10 text-slate-200">${t}</span>`).join('')}
+                        ${extraTechCount > 0 ? `<span class="px-2 py-0.5 text-[11px] font-medium rounded-full bg-cyan-500/10 border border-cyan-400/20 text-cyan-300">+${extraTechCount}</span>` : ''}
+                       </div>`
+                    : ''
+                }
 
+                <!-- Action Footer -->
+                <div class="mt-auto pt-4 mt-4 border-t border-white/10 flex items-center justify-between gap-2 flex-wrap">
+                    <div class="flex items-center gap-2">
+                        ${p.website
+                            ? `<a href="${p.website}" target="_blank" rel="noopener noreferrer"
+                                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-[#06b6d4] to-[#a78bfa] text-slate-950 font-semibold text-xs sm:text-sm hover:brightness-110 transition">
+                                  <span>Live Demo</span>
+                                  <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+                               </a>`
+                            : ''
+                        }
+                        ${p.link
+                            ? `<a href="${p.link}" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository for ${p.title}"
+                                  class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/5 border border-white/10 text-slate-200 text-xs sm:text-sm hover:bg-white/10 hover:border-white/20 transition">
+                                  <i class="fa-brands fa-github"></i>
+                                  <span class="hidden sm:inline">Code</span>
+                               </a>`
+                            : ''
+                        }
+                    </div>
 
-            <!-- Buttons -->
-            <div class="mt-3 flex gap-2 flex-wrap">
-                <button data-id="${p.id}" 
-                    class="openProj px-3 py-1 rounded-md border border-white/10 text-sm hover:bg-white/5 transition-colors">
-                    Details
-                </button>
-
-                ${p.link
-                ? `<a href="${p.link}" target="_blank" 
-                          class="px-3 py-1 rounded-md border border-white/10 text-sm hover:bg-white/5 transition-colors">
-                          GitHub</a>`
-                : ''}
-
-                ${p.website
-                ? `<a href="${p.website}" target="_blank" 
-                          class="px-3 py-1 rounded-md border border-white/10 text-sm hover:bg-white/5 transition-colors">
-                          Live Demo</a>`
-                : ''}
+                    <button data-id="${p.id}"
+                        class="openProj inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-white/10 text-slate-300 text-xs sm:text-sm hover:text-cyan-300 hover:border-cyan-400/40 hover:bg-cyan-500/10 transition cursor-pointer">
+                        <span>Details</span>
+                    </button>
+                </div>
             </div>
-        </div>
-    `).join('');
+        </article>
+            `;
+        }).join('');
     };
-
-    function resizeProjectThumbs() {
-        const thumbs = document.querySelectorAll(".project-thumb");
-
-        thumbs.forEach(img => {
-            const cardWidth = img.parentElement.offsetWidth;
-
-            // Dynamic height ratio (adjustable)
-            const aspectRatio = 9 / 16; // landscape ratio
-
-            const newHeight = cardWidth * aspectRatio;
-
-            img.style.height = newHeight + "px";
-            img.style.objectFit = "contain";  // no stretch
-            img.style.backgroundColor = "#0f172a"; // optional: better look
-        });
-    }
-
-    // Call it after rendering
-    setTimeout(resizeProjectThumbs, 50);
-
-    // Re-run on window resize
-    window.addEventListener("resize", resizeProjectThumbs);
 
     const renderExperience = () => {
         const timelineEl = document.getElementById('timelineList');
@@ -311,7 +324,13 @@ document.addEventListener('DOMContentLoaded', async function () {
         const filtersEl = document.getElementById('projectFilters');
         const allTags = ['All', ...new Set(DATA.projects.flatMap(p => p.tags))];
         if (filtersEl) {
-            filtersEl.innerHTML = allTags.map(tag => `<button data-tag="${tag.toLowerCase()}" class="px-3 py-1 rounded-md glass text-sm">${tag}</button>`).join('');
+            filtersEl.innerHTML = allTags.map((tag, idx) => `
+                <button data-tag="${tag.toLowerCase()}"
+                    class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all cursor-pointer border ${idx === 0
+                        ? 'bg-cyan-500/15 border-cyan-400/50 text-cyan-300 shadow-[0_0_12px_rgba(6,182,212,0.2)]'
+                        : 'glass border-white/10 text-slate-300 hover:border-white/25 hover:text-white'}">
+                    ${tag}
+                </button>`).join('');
         }
         renderProjects('all');
 
@@ -561,9 +580,13 @@ document.addEventListener('DOMContentLoaded', async function () {
         // Project Filtering
 
         document.getElementById('projectFilters').addEventListener('click', e => {
-
-            if (e.target.matches('button')) renderProjects(e.target.dataset.tag);
-
+            const btn = e.target.closest('button[data-tag]');
+            if (!btn) return;
+            document.querySelectorAll('#projectFilters button').forEach(b => {
+                b.className = 'px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all cursor-pointer border glass border-white/10 text-slate-300 hover:border-white/25 hover:text-white';
+            });
+            btn.className = 'px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all cursor-pointer border bg-cyan-500/15 border-cyan-400/50 text-cyan-300 shadow-[0_0_12px_rgba(6,182,212,0.2)]';
+            renderProjects(btn.dataset.tag);
         });
 
 
