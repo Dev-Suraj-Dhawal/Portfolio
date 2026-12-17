@@ -174,31 +174,47 @@ document.addEventListener('DOMContentLoaded', async function () {
             ? DATA.projects
             : DATA.projects.filter(p => p.tags.some(t => t.toLowerCase() === tag));
 
-        grid.innerHTML = filtered.map(p => {
+        grid.innerHTML = filtered.map((p, idx) => {
             const techList = Array.isArray(p.tech) ? p.tech : [];
             const visibleTech = techList.slice(0, 3);
             const extraTechCount = techList.length - visibleTech.length;
             const primaryTag = Array.isArray(p.tags) && p.tags.length ? p.tags[0] : 'Project';
+            const orbitCode = String(idx + 1).padStart(2, '0');
+            const sectorDeg = ((idx * 17 + 23) % 89) + 1;
 
             return `
-        <article class="doom-card group relative flex flex-col h-full rounded-xl p-px overflow-hidden bg-slate-800/70 transition-transform duration-300 hover:-translate-y-1 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.85)] hover:shadow-[0_14px_34px_-10px_rgba(16,185,129,0.28)]"
+        <article class="doom-card group relative flex flex-col h-full rounded-2xl p-[1.5px] overflow-hidden bg-gradient-to-b from-emerald-500/25 via-slate-800/70 to-cyan-500/20 transition-all duration-300 hover:-translate-y-1 shadow-[0_12px_34px_-12px_rgba(0,0,0,0.9)] hover:shadow-[0_16px_40px_-10px_rgba(16,185,129,0.32)]"
                  style="--x: 50%; --y: 50%;">
-            <!-- 21st.dev Cursor-Tracking Doomsday Emerald Border Glow -->
+            <!-- 21st.dev Cursor-Tracking Astronomic Aurora Outer Bezel -->
             <div class="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                 style="background: radial-gradient(280px circle at var(--x) var(--y), rgba(52, 211, 153, 0.9), rgba(16, 185, 129, 0.25) 45%, transparent 72%);"></div>
+                 style="background: radial-gradient(300px circle at var(--x) var(--y), rgba(52, 211, 153, 0.95), rgba(34, 211, 238, 0.4) 42%, transparent 72%);"></div>
 
-            <!-- Inner Obsidian Armor Shell -->
-            <div class="relative z-10 flex flex-col h-full w-full rounded-[11px] bg-[#0B0D12] overflow-hidden">
-                <!-- 21st.dev Cursor-Tracking Inner Emerald Spotlight -->
+            <!-- Inner Deep-Space Obsidian Shell -->
+            <div class="relative z-10 flex flex-col h-full w-full rounded-[15px] bg-[#070A0F] overflow-hidden">
+                <!-- Subtle Astronomic Starfield Texture -->
+                <div class="pointer-events-none absolute inset-0 opacity-40 group-hover:opacity-70 transition-opacity duration-500"
+                     style="background-image: radial-gradient(1px 1px at 18% 22%, rgba(167, 243, 208, 0.6) 50%, transparent 100%), radial-gradient(1px 1px at 78% 16%, rgba(103, 232, 249, 0.55) 50%, transparent 100%), radial-gradient(1.5px 1.5px at 88% 64%, rgba(52, 211, 153, 0.5) 50%, transparent 100%), radial-gradient(1px 1px at 32% 84%, rgba(226, 232, 240, 0.45) 50%, transparent 100%);"></div>
+
+                <!-- Rotating Orbital Ring & Planet Node -->
+                <div class="pointer-events-none absolute -top-12 -right-12 w-36 h-36 rounded-full border border-dashed border-emerald-400/20 group-hover:border-emerald-400/40 animate-[spin_28s_linear_infinite] transition-colors">
+                    <span class="absolute top-2 left-5 w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+                </div>
+                <div class="pointer-events-none absolute -top-8 -right-8 w-24 h-24 rounded-full border border-cyan-400/10"></div>
+
+                <!-- 21st.dev Cursor-Tracking Inner Nebula Spotlight -->
                 <div class="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                     style="background: radial-gradient(340px circle at var(--x) var(--y), rgba(16, 185, 129, 0.13), transparent 50%);"></div>
+                     style="background: radial-gradient(340px circle at var(--x) var(--y), rgba(16, 185, 129, 0.14), rgba(6, 182, 212, 0.05) 45%, transparent 65%);"></div>
 
-                <!-- Top Titanium-Emerald Rim -->
-                <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/50 to-transparent"></div>
+                <!-- Astronomic Telemetry Top Bar -->
+                <div class="relative z-10 px-3.5 sm:px-4 py-1.5 bg-slate-950/80 border-b border-emerald-500/15 flex items-center justify-between text-[10px] font-mono tracking-widest uppercase text-slate-400">
+                    <span class="inline-flex items-center gap-1.5 text-emerald-300/90">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_6px_#34d399]"></span>
+                        ORBIT-${orbitCode}
+                    </span>
+                    <span class="text-slate-500 group-hover:text-cyan-300/80 transition-colors">LAT ${sectorDeg}°N • HUD</span>
+                </div>
 
                 <!-- Doomstadt HUD Corner Brackets -->
-                <span class="pointer-events-none absolute top-1.5 left-1.5 w-2.5 h-2.5 border-t border-l border-emerald-400/45 group-hover:border-emerald-300 transition-colors z-20"></span>
-                <span class="pointer-events-none absolute top-1.5 right-1.5 w-2.5 h-2.5 border-t border-r border-emerald-400/45 group-hover:border-emerald-300 transition-colors z-20"></span>
                 <span class="pointer-events-none absolute bottom-1.5 left-1.5 w-2.5 h-2.5 border-b border-l border-emerald-400/45 group-hover:border-emerald-300 transition-colors z-20"></span>
                 <span class="pointer-events-none absolute bottom-1.5 right-1.5 w-2.5 h-2.5 border-b border-r border-emerald-400/45 group-hover:border-emerald-300 transition-colors z-20"></span>
 
