@@ -181,72 +181,93 @@ document.addEventListener('DOMContentLoaded', async function () {
             const primaryTag = Array.isArray(p.tags) && p.tags.length ? p.tags[0] : 'Project';
 
             return `
-        <article class="group relative flex flex-col h-full rounded-xl overflow-hidden bg-slate-900/75 backdrop-blur-md border border-white/10 hover:border-cyan-400/40 shadow-md hover:shadow-[0_10px_28px_-10px_rgba(6,182,212,0.3)] transition-all duration-300 hover:-translate-y-1">
-            <!-- Responsive Media Header (preserves original image aspect ratio) -->
-            <div class="relative aspect-[16/10] w-full overflow-hidden bg-slate-950/95 border-b border-white/10 flex items-center justify-center">
-                ${p.thumb
-                    ? `<img src="${p.thumb}" alt="${p.title}" loading="lazy" class="w-full h-full object-contain p-2 group-hover:scale-[1.03] transition-transform duration-500"/>`
-                    : `<div class="w-full h-full flex flex-col items-center justify-center gap-1.5 px-4 text-center bg-gradient-to-br from-cyan-950/70 via-slate-900 to-violet-950/70 group-hover:scale-[1.03] transition-transform duration-500">
-                            <div class="w-10 h-10 rounded-lg bg-white/5 border border-cyan-400/30 flex items-center justify-center shadow-[0_0_16px_rgba(6,182,212,0.16)]">
-                                <i class="${p.icon} text-lg text-cyan-400"></i>
-                            </div>
-                            <span class="text-xs font-semibold tracking-wide text-slate-100 line-clamp-1">${p.title}</span>
-                       </div>`
-                }
+        <article class="doom-card group relative flex flex-col h-full rounded-xl p-px overflow-hidden bg-slate-800/70 transition-transform duration-300 hover:-translate-y-1 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.85)] hover:shadow-[0_14px_34px_-10px_rgba(16,185,129,0.28)]"
+                 style="--x: 50%; --y: 50%;">
+            <!-- 21st.dev Cursor-Tracking Doomsday Emerald Border Glow -->
+            <div class="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                 style="background: radial-gradient(280px circle at var(--x) var(--y), rgba(52, 211, 153, 0.9), rgba(16, 185, 129, 0.25) 45%, transparent 72%);"></div>
 
-                <!-- Top Badges -->
-                <div class="absolute top-2 left-2 z-10 w-7 h-7 rounded-md bg-slate-900/85 backdrop-blur-md border border-white/15 flex items-center justify-center shadow">
-                    <i class="${p.icon} text-xs text-cyan-400"></i>
-                </div>
-                <span class="absolute top-2 right-2 z-10 px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-wide bg-slate-900/85 backdrop-blur-md border border-white/15 text-cyan-300">
-                    ${primaryTag}
-                </span>
-            </div>
+            <!-- Inner Obsidian Armor Shell -->
+            <div class="relative z-10 flex flex-col h-full w-full rounded-[11px] bg-[#0B0D12] overflow-hidden">
+                <!-- 21st.dev Cursor-Tracking Inner Emerald Spotlight -->
+                <div class="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                     style="background: radial-gradient(340px circle at var(--x) var(--y), rgba(16, 185, 129, 0.13), transparent 50%);"></div>
 
-            <!-- Card Body -->
-            <div class="p-3.5 sm:p-4 flex flex-col flex-1">
-                <h4 class="text-sm sm:text-base font-bold text-white group-hover:text-cyan-300 transition-colors line-clamp-1">
-                    ${p.title}
-                </h4>
+                <!-- Top Titanium-Emerald Rim -->
+                <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/50 to-transparent"></div>
 
-                <p class="text-xs text-slate-300/90 mt-1.5 leading-snug line-clamp-2">
-                    ${p.desc}
-                </p>
+                <!-- Doomstadt HUD Corner Brackets -->
+                <span class="pointer-events-none absolute top-1.5 left-1.5 w-2.5 h-2.5 border-t border-l border-emerald-400/45 group-hover:border-emerald-300 transition-colors z-20"></span>
+                <span class="pointer-events-none absolute top-1.5 right-1.5 w-2.5 h-2.5 border-t border-r border-emerald-400/45 group-hover:border-emerald-300 transition-colors z-20"></span>
+                <span class="pointer-events-none absolute bottom-1.5 left-1.5 w-2.5 h-2.5 border-b border-l border-emerald-400/45 group-hover:border-emerald-300 transition-colors z-20"></span>
+                <span class="pointer-events-none absolute bottom-1.5 right-1.5 w-2.5 h-2.5 border-b border-r border-emerald-400/45 group-hover:border-emerald-300 transition-colors z-20"></span>
 
-                <!-- Tech Stack Pills -->
-                ${visibleTech.length
-                    ? `<div class="mt-2.5 flex flex-wrap gap-1">
-                        ${visibleTech.map(t => `<span class="px-1.5 py-0.5 text-[10px] font-medium rounded bg-white/5 border border-white/10 text-slate-200">${t}</span>`).join('')}
-                        ${extraTechCount > 0 ? `<span class="px-1.5 py-0.5 text-[10px] font-medium rounded bg-cyan-500/10 border border-cyan-400/20 text-cyan-300">+${extraTechCount}</span>` : ''}
-                       </div>`
-                    : ''
-                }
+                <!-- Responsive Media Header (preserves original image aspect ratio) -->
+                <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#06080B] border-b border-emerald-500/15 flex items-center justify-center">
+                    ${p.thumb
+                        ? `<img src="${p.thumb}" alt="${p.title}" loading="lazy" class="w-full h-full object-contain p-2.5 group-hover:scale-[1.03] transition-transform duration-500"/>`
+                        : `<div class="w-full h-full flex flex-col items-center justify-center gap-1.5 px-4 text-center bg-gradient-to-br from-[#0D1F17] via-[#0B0D12] to-[#111916] group-hover:scale-[1.03] transition-transform duration-500">
+                                <div class="w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-400/35 flex items-center justify-center shadow-[0_0_18px_rgba(16,185,129,0.22)]">
+                                    <i class="${p.icon} text-lg text-emerald-400"></i>
+                                </div>
+                                <span class="text-xs font-semibold tracking-wider uppercase text-slate-200 line-clamp-1">${p.title}</span>
+                           </div>`
+                    }
 
-                <!-- Action Footer -->
-                <div class="mt-auto pt-2.5 mt-3 border-t border-white/10 flex items-center justify-between gap-2 flex-wrap">
-                    <div class="flex items-center gap-1.5">
-                        ${p.website
-                            ? `<a href="${p.website}" target="_blank" rel="noopener noreferrer"
-                                  class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-gradient-to-r from-[#06b6d4] to-[#a78bfa] text-slate-950 font-semibold text-xs hover:brightness-110 transition">
-                                  <span>Live Demo</span>
-                                  <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                               </a>`
-                            : ''
-                        }
-                        ${p.link
-                            ? `<a href="${p.link}" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository for ${p.title}"
-                                  class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-white/5 border border-white/10 text-slate-200 text-xs hover:bg-white/10 hover:border-white/20 transition">
-                                  <i class="fa-brands fa-github"></i>
-                                  <span class="hidden sm:inline">Code</span>
-                               </a>`
-                            : ''
-                        }
+                    <!-- Top Badges -->
+                    <div class="absolute top-2.5 left-2.5 z-10 w-7 h-7 rounded-md bg-[#0B0D12]/90 backdrop-blur-md border border-emerald-400/30 flex items-center justify-center shadow">
+                        <i class="${p.icon} text-xs text-emerald-400"></i>
                     </div>
+                    <span class="absolute top-2.5 right-2.5 z-10 px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-wider uppercase bg-[#0B0D12]/90 backdrop-blur-md border border-emerald-400/30 text-emerald-300">
+                        ${primaryTag}
+                    </span>
+                </div>
 
-                    <button data-id="${p.id}"
-                        class="openProj inline-flex items-center gap-1 px-2 py-1 rounded-md border border-white/10 text-slate-300 text-xs hover:text-cyan-300 hover:border-cyan-400/40 hover:bg-cyan-500/10 transition cursor-pointer">
-                        <span>Details</span>
-                    </button>
+                <!-- Card Body -->
+                <div class="relative z-10 p-3.5 sm:p-4 flex flex-col flex-1">
+                    <h4 class="text-sm sm:text-base font-bold tracking-tight text-slate-100 group-hover:text-emerald-300 transition-colors line-clamp-1">
+                        ${p.title}
+                    </h4>
+
+                    <p class="text-xs text-slate-400 mt-1.5 leading-snug line-clamp-2">
+                        ${p.desc}
+                    </p>
+
+                    <!-- Tech Stack Pills -->
+                    ${visibleTech.length
+                        ? `<div class="mt-2.5 flex flex-wrap gap-1">
+                            ${visibleTech.map(t => `<span class="px-1.5 py-0.5 text-[10px] font-medium rounded bg-slate-800/80 border border-slate-700/80 text-slate-300">${t}</span>`).join('')}
+                            ${extraTechCount > 0 ? `<span class="px-1.5 py-0.5 text-[10px] font-medium rounded bg-emerald-500/10 border border-emerald-400/30 text-emerald-300">+${extraTechCount}</span>` : ''}
+                           </div>`
+                        : ''
+                    }
+
+                    <!-- Action Footer -->
+                    <div class="mt-auto pt-2.5 mt-3 border-t border-emerald-500/15 flex items-center justify-between gap-2 flex-wrap">
+                        <div class="flex items-center gap-1.5">
+                            ${p.website
+                                ? `<a href="${p.website}" target="_blank" rel="noopener noreferrer"
+                                      class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-gradient-to-r from-emerald-500 via-emerald-400 to-teal-300 text-slate-950 font-bold text-xs hover:brightness-110 shadow-[0_0_12px_rgba(16,185,129,0.28)] transition">
+                                      <span>Live Demo</span>
+                                      <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                   </a>`
+                                : ''
+                            }
+                            ${p.link
+                                ? `<a href="${p.link}" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository for ${p.title}"
+                                      class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-slate-800/80 border border-slate-700 text-slate-200 text-xs hover:border-emerald-400/40 hover:text-emerald-300 transition">
+                                      <i class="fa-brands fa-github"></i>
+                                      <span class="hidden sm:inline">Code</span>
+                                   </a>`
+                                : ''
+                            }
+                        </div>
+
+                        <button data-id="${p.id}"
+                            class="openProj inline-flex items-center gap-1 px-2 py-1 rounded-md border border-slate-700/80 text-slate-300 text-xs hover:text-emerald-300 hover:border-emerald-400/45 hover:bg-emerald-500/10 transition cursor-pointer">
+                            <span>Details</span>
+                        </button>
+                    </div>
                 </div>
             </div>
         </article>
@@ -326,8 +347,8 @@ document.addEventListener('DOMContentLoaded', async function () {
             filtersEl.innerHTML = allTags.map((tag, idx) => `
                 <button data-tag="${tag.toLowerCase()}"
                     class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all cursor-pointer border ${idx === 0
-                        ? 'bg-cyan-500/15 border-cyan-400/50 text-cyan-300 shadow-[0_0_12px_rgba(6,182,212,0.2)]'
-                        : 'glass border-white/10 text-slate-300 hover:border-white/25 hover:text-white'}">
+                        ? 'bg-emerald-500/15 border-emerald-400/50 text-emerald-300 shadow-[0_0_12px_rgba(16,185,129,0.25)]'
+                        : 'bg-[#0B0D12]/80 border-slate-700/80 text-slate-300 hover:border-emerald-400/35 hover:text-white'}">
                     ${tag}
                 </button>`).join('');
         }
@@ -582,10 +603,19 @@ document.addEventListener('DOMContentLoaded', async function () {
             const btn = e.target.closest('button[data-tag]');
             if (!btn) return;
             document.querySelectorAll('#projectFilters button').forEach(b => {
-                b.className = 'px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all cursor-pointer border glass border-white/10 text-slate-300 hover:border-white/25 hover:text-white';
+                b.className = 'px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all cursor-pointer border bg-[#0B0D12]/80 border-slate-700/80 text-slate-300 hover:border-emerald-400/35 hover:text-white';
             });
-            btn.className = 'px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all cursor-pointer border bg-cyan-500/15 border-cyan-400/50 text-cyan-300 shadow-[0_0_12px_rgba(6,182,212,0.2)]';
+            btn.className = 'px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all cursor-pointer border bg-emerald-500/15 border-emerald-400/50 text-emerald-300 shadow-[0_0_12px_rgba(16,185,129,0.25)]';
             renderProjects(btn.dataset.tag);
+        });
+
+        // 21st.dev Cursor-Tracking Spotlight Glow on Doomsday Cards
+        document.getElementById('projectsGrid').addEventListener('mousemove', e => {
+            const card = e.target.closest('.doom-card');
+            if (!card) return;
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--x', `${e.clientX - rect.left}px`);
+            card.style.setProperty('--y', `${e.clientY - rect.top}px`);
         });
 
 
