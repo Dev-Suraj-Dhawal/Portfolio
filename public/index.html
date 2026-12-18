@@ -252,7 +252,8 @@
         <!-- MOBILE MENU OVERLAY -->
         <div id="mobileMenu"
             class="hidden fixed inset-0 bg-[#071026]/90 backdrop-blur-md z-50 flex flex-col items-center justify-center">
-            <button id="closeMobileMenuBtn" class="absolute top-5 right-5 text-3xl">&times;</button>
+            <button id="closeMobileMenuBtn" aria-label="Close navigation menu"
+                class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/5 border border-white/10 text-slate-300 hover:text-cyan-300 hover:border-cyan-400/50 hover:bg-cyan-500/10 hover:rotate-90 transition-all duration-300 flex items-center justify-center text-xl cursor-pointer">&times;</button>
             <a href="#about" class="mobile-link text-xl sm:text-2xl my-3 sm:my-4">About</a>
             <a href="#skills" class="mobile-link text-xl sm:text-2xl my-3 sm:my-4">Skills</a>
             <a href="#projects" class="mobile-link text-xl sm:text-2xl my-3 sm:my-4">Projects</a>
@@ -651,7 +652,11 @@
         <!-- PROJECT DETAILS MODAL -->
         <div id="projModal" class="hidden fixed inset-0 bg-black/60 items-center justify-center z-60 p-4">
             <div class="bg-[#081226] rounded-xl p-4 sm:p-6 max-w-3xl w-full glass max-h-[90vh] overflow-y-auto">
-                <button id="closeModal" class="float-right text-slate-400 hover:text-white mb-4">Close ✕</button>
+                <button id="closeModal" aria-label="Close project details"
+                    class="group float-right inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs sm:text-sm font-medium text-slate-300 hover:text-cyan-300 hover:border-cyan-400/50 hover:bg-cyan-500/10 hover:shadow-[0_0_14px_rgba(6,182,212,0.25)] transition-all duration-200 cursor-pointer mb-4">
+                    <span>Close</span>
+                    <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-white/10 group-hover:bg-cyan-400/20 group-hover:rotate-90 transition-all duration-300 text-[10px]">✕</span>
+                </button>
                 <h4 id="modalTitle" class="font-bold text-lg sm:text-xl mb-2 text-wrap clear-right"></h4>
                 <p id="modalDesc" class="text-slate-300 mb-4 text-wrap"></p>
                 <div id="modalTech" class="flex gap-2 flex-wrap mb-4"></div>
@@ -666,8 +671,11 @@
         <!-- LOGIN MODAL -->
         <div id="loginModal" class="hidden fixed inset-0 bg-black/60 flex items-center justify-center z-70 p-4">
             <div class="bg-[#081226] rounded-xl p-6 max-w-md w-full glass">
-                <button id="closeLoginModal"
-                    class="float-right text-slate-400 hover:text-white mb-4 cursor-pointer">Close ✕</button>
+                <button id="closeLoginModal" aria-label="Close login modal"
+                    class="group float-right inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs sm:text-sm font-medium text-slate-300 hover:text-cyan-300 hover:border-cyan-400/50 hover:bg-cyan-500/10 hover:shadow-[0_0_14px_rgba(6,182,212,0.25)] transition-all duration-200 cursor-pointer mb-4">
+                    <span>Close</span>
+                    <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-white/10 group-hover:bg-cyan-400/20 group-hover:rotate-90 transition-all duration-300 text-[10px]">✕</span>
+                </button>
                 <h3 class="text-xl font-bold mb-4 text-center">Admin👩‍💻</h3>
                 <form id="loginForm" class="space-y-4">
                     <input type="email" name="email" required placeholder="Email"
