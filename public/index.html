@@ -265,6 +265,103 @@
         <!-- HERO with parallax & futuristic canvas -->
         <header id="hero" class="min-h-screen flex items-center justify-center relative overflow-hidden pt-16">
             <canvas id="heroCanvas" class="absolute inset-0 w-full h-full"></canvas>
+
+            <!-- Hanging Geometric Crest Badge -->
+            <div class="hero-hanging-badge absolute top-14 right-3 sm:right-6 md:right-10 lg:right-16 z-20 flex flex-col items-center cursor-pointer select-none"
+                title="Suraj Dhawal Crest" aria-hidden="true">
+                <!-- Anchor Pin -->
+                <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-br from-[#06b6d4] to-[#a78bfa] shadow-[0_0_10px_rgba(6,182,212,0.8)]"></span>
+                <!-- Hanging Cord -->
+                <span class="w-[1.5px] h-10 sm:h-14 md:h-20 bg-gradient-to-b from-[#06b6d4]/80 via-[#a78bfa]/70 to-[#06b6d4]"></span>
+                <!-- Clasp Ring -->
+                <span class="w-3 h-3 rounded-full border-2 border-[#06b6d4] bg-[#071026] -mb-1.5 z-10 shadow-[0_0_8px_rgba(6,182,212,0.6)]"></span>
+                <!-- Custom Geometric Crest SVG -->
+                <svg class="hero-crest-svg w-14 sm:w-20 md:w-24 lg:w-28 h-auto" viewBox="0 0 200 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <clipPath id="heroCrestOval">
+                            <ellipse cx="100" cy="125" rx="84" ry="110" />
+                        </clipPath>
+                        <linearGradient id="crestTopArc" x1="100" y1="15" x2="100" y2="115" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#7c3aed" />
+                            <stop offset="100%" stop-color="#312e81" />
+                        </linearGradient>
+                        <linearGradient id="crestWing" x1="20" y1="45" x2="100" y2="195" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#22d3ee" />
+                            <stop offset="55%" stop-color="#06b6d4" />
+                            <stop offset="100%" stop-color="#0e7490" />
+                        </linearGradient>
+                        <linearGradient id="crestSideGlow" x1="100" y1="90" x2="100" y2="205" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#a78bfa" />
+                            <stop offset="100%" stop-color="#6d28d9" />
+                        </linearGradient>
+                        <linearGradient id="crestCrown" x1="100" y1="38" x2="100" y2="108" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#67e8f9" />
+                            <stop offset="50%" stop-color="#06b6d4" />
+                            <stop offset="100%" stop-color="#a78bfa" />
+                        </linearGradient>
+                        <linearGradient id="crestFacePlate" x1="100" y1="95" x2="100" y2="202" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#172a52" />
+                            <stop offset="100%" stop-color="#0c1936" />
+                        </linearGradient>
+                        <linearGradient id="crestBridge" x1="100" y1="96" x2="100" y2="200" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#334155" />
+                            <stop offset="100%" stop-color="#1e3a5f" />
+                        </linearGradient>
+                        <linearGradient id="crestRim" x1="16" y1="15" x2="184" y2="235" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#22d3ee" />
+                            <stop offset="50%" stop-color="#a78bfa" />
+                            <stop offset="100%" stop-color="#06b6d4" />
+                        </linearGradient>
+                    </defs>
+
+                    <g clip-path="url(#heroCrestOval)">
+                        <!-- Base Void Fill -->
+                        <rect width="200" height="250" fill="#040915" />
+                        <!-- Top Violet Crescent -->
+                        <path d="M10 15 H190 V115 H10 Z" fill="url(#crestTopArc)" />
+                        <!-- Outer Left & Right Violet Side Crescents -->
+                        <ellipse cx="100" cy="125" rx="84" ry="110" fill="none" stroke="url(#crestSideGlow)" stroke-width="18" stroke-dasharray="110 210" stroke-dashoffset="-15" />
+                        <ellipse cx="100" cy="125" rx="84" ry="110" fill="none" stroke="url(#crestSideGlow)" stroke-width="18" stroke-dasharray="110 210" stroke-dashoffset="-335" />
+                        <!-- Lower Dark Base -->
+                        <rect x="10" y="198" width="180" height="52" fill="#040915" />
+
+                        <!-- Left & Right Angular Wings -->
+                        <polygon points="16,120 44,44 82,92 82,199 30,199" fill="url(#crestWing)" stroke="#071026" stroke-width="3.5" stroke-linejoin="round" />
+                        <polygon points="184,120 156,44 118,92 118,199 170,199" fill="url(#crestWing)" stroke="#071026" stroke-width="3.5" stroke-linejoin="round" />
+
+                        <!-- Central Face Plate -->
+                        <rect x="52" y="95" width="96" height="104" rx="2" fill="url(#crestFacePlate)" stroke="#071026" stroke-width="3.5" />
+
+                        <!-- Top Diamond Crown -->
+                        <polygon points="100,38 140,74 100,108 60,74" fill="url(#crestCrown)" stroke="#071026" stroke-width="3.5" stroke-linejoin="round" />
+
+                        <!-- Overlapping Crisp Ice-Cyan Facets -->
+                        <polygon points="62,74 79,61 88,78" fill="#e0f2fe" stroke="#071026" stroke-width="2.5" stroke-linejoin="round" />
+                        <polygon points="138,74 121,61 112,78" fill="#e0f2fe" stroke="#071026" stroke-width="2.5" stroke-linejoin="round" />
+                        <polygon points="88,92 112,92 100,108" fill="#e0f2fe" stroke="#071026" stroke-width="2.5" stroke-linejoin="round" />
+
+                        <!-- Central Flared Bridge / Nose -->
+                        <polygon points="88,104 112,104 124,199 76,199" fill="url(#crestBridge)" stroke="#071026" stroke-width="3.5" stroke-linejoin="round" />
+                        <line x1="88" y1="104" x2="76" y2="199" stroke="#22d3ee" stroke-opacity="0.45" stroke-width="1.2" />
+                        <line x1="112" y1="104" x2="124" y2="199" stroke="#22d3ee" stroke-opacity="0.45" stroke-width="1.2" />
+
+                        <!-- Symmetrical Diamond Eyes -->
+                        <polygon points="70,113 80,126 70,139 60,126" fill="#e0f2fe" stroke="#06b6d4" stroke-width="2.5" stroke-linejoin="round" />
+                        <polygon points="130,113 140,126 130,139 120,126" fill="#e0f2fe" stroke="#06b6d4" stroke-width="2.5" stroke-linejoin="round" />
+
+                        <!-- Lower Titanium Visor Bar -->
+                        <polygon points="74,199 74,191 100,182 126,191 126,199" fill="#64748b" stroke="#071026" stroke-width="3" stroke-linejoin="round" />
+
+                        <!-- Lower Violet Chin Gem -->
+                        <polygon points="76,204 124,204 124,212 100,221 76,212" fill="#a78bfa" stroke="#071026" stroke-width="2.5" stroke-linejoin="round" />
+                    </g>
+
+                    <!-- Outer Metallic Rim -->
+                    <ellipse cx="100" cy="125" rx="84" ry="110" stroke="url(#crestRim)" stroke-width="4" />
+                    <ellipse cx="100" cy="125" rx="84" ry="110" stroke="#071026" stroke-width="1.2" />
+                </svg>
+            </div>
+
             <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center container-fix">
                 <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold neon mb-2 text-wrap">
                     Hi, I'm <span class="text-white">Suraj Dhawal</span>
