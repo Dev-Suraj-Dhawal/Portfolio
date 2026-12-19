@@ -629,7 +629,6 @@ document.addEventListener('DOMContentLoaded', async function () {
         const doomVaultLabel = document.getElementById('doomVaultLabel');
         const doomVaultIcon = document.getElementById('doomVaultIcon');
         const doomShockwave = document.getElementById('doomShockwave');
-        const doomNameplate = document.getElementById('doomNameplate');
         const doomEyes = doomMaskTrigger ? doomMaskTrigger.querySelectorAll('.doom-eye-bloom') : [];
 
         // Subtle Synthesized Metallic Unlatch + Low Hum (Web Audio API)
@@ -666,8 +665,6 @@ document.addEventListener('DOMContentLoaded', async function () {
             const nextState = !isOpen;
             doomVault.setAttribute('data-open', String(nextState));
             doomVaultBtn.setAttribute('aria-expanded', String(nextState));
-            doomNameplate?.classList.toggle('is-visible', nextState);
-            doomNameplate?.setAttribute('aria-hidden', String(!nextState));
             playDoomSfx(nextState);
 
             doomVault.classList.remove('is-shaking');
