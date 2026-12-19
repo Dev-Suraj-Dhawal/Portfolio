@@ -622,8 +622,8 @@ app.get("/ven.html", authenticateToken, (req, res) => {
   res.sendFile(filePath);
 });
 
-// Fetch contacts
-app.get("/contacts", async (req, res) => {
+// Fetch contacts (admin protected)
+app.get("/contacts", authenticateToken, async (req, res) => {
   try {
     const contacts = await MongoContact.find()
       .select('-__v')
