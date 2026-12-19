@@ -271,7 +271,7 @@ body {
       background: transparent;
       cursor: pointer;
       perspective: 1100px;
-      border-radius: 1.5rem;
+      border-radius: 50%;
       overflow: hidden;
       transition: opacity 0.2s ease 0.75s, visibility 0.2s ease 0.75s;
   }
@@ -347,11 +347,7 @@ body {
   }
 
   .doom-mask-frame {
-      position: absolute;
-      inset: 0;
-      border-radius: 1.5rem;
-      pointer-events: none;
-      border: 1px solid rgba(52, 211, 153, 0.2);
+      display: none;
   }
 
   /* Custom Doomsday Reveal/Seal Button */
@@ -479,26 +475,6 @@ body {
   @keyframes doomRingSpinRev {
       from { transform: translate(-50%, -50%) rotate(360deg); }
       to { transform: translate(-50%, -50%) rotate(0deg); }
-  }
-
-  /* Vertical Biometric Scan Beam */
-  .doom-scan-beam {
-      position: absolute;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, #34d399, #ecfdf5, #22d3ee, transparent);
-      box-shadow: 0 0 14px #10b981, 0 0 26px rgba(34, 211, 238, 0.55);
-      opacity: 0.75;
-      pointer-events: none;
-      animation: doomScanSweep 3.8s ease-in-out infinite;
-  }
-
-  @keyframes doomScanSweep {
-      0% { top: 8%; opacity: 0; }
-      15% { opacity: 0.85; }
-      85% { opacity: 0.85; }
-      100% { top: 92%; opacity: 0; }
   }
 
   /* Specular Metallic Armor Glint */
