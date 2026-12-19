@@ -375,46 +375,41 @@ document.addEventListener('DOMContentLoaded', async function () {
         const ctx = canvas ? canvas.getContext('2d') : null;
         if (!ctx) return;
 
-        let mouse = { x: null, y: null, radius: 100 };
-        window.addEventListener('mousemove', e => {
-            mouse.x = e.clientX;
-            mouse.y = e.clientY;
-        });
-        window.addEventListener('mouseout', () => {
-            mouse.x = null;
-            mouse.y = null;
-        });
+        // Adaptive low-end / reduced-motion detection
+        const isLowEnd = (navigator.hardwareConcurrency || 4) <= 2 || (navigator.deviceMemory || 4) <= 2;
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reducedMotion) return;
 
-        let particles = [];
+        let mouse = { x: null, y: null, radiusSq: 10000 };
+        window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+        window.addEventListener('mouseout', () => { mouse.x = null; mouse.y = null; });
+
+        let particles = [], rafId = null, visible = true;
+        const count = (isLowEnd || window.innerWidth < 640) ? 18 : 38;
         const resizeCanvas = () => {
             canvas.width = window.innerWidth;
             canvas.height = document.getElementById('hero').offsetHeight;
-            particles = [];
-            for (let i = 0; i < 60; i++) {
-                particles.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, vx: (Math.random() - 0.5) * 0.5, vy: (Math.random() - 0.5) * 0.5, r: Math.random() * 2 + 0.8 });
-            }
+            particles = Array.from({ length: count }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                vx: (Math.random() - 0.5) * 0.5,
+                vy: (Math.random() - 0.5) * 0.5,
+                r: Math.random() * 2 + 0.8
+            }));
         };
         resizeCanvas();
-        window.addEventListener('resize', resizeCanvas);
+        window.addEventListener('resize', resizeCanvas, { passive: true });
 
         const drawParticles = () => {
+            if (!visible || document.hidden) { rafId = null; return; }
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             particles.forEach(p => {
-                let dxMouse = mouse.x - p.x;
-                let dyMouse = mouse.y - p.y;
-                let distanceMouse = Math.sqrt(dxMouse * dxMouse + dyMouse * dyMouse);
-                if (distanceMouse < mouse.radius) {
-                    p.x -= dxMouse / 20;
-                    p.y -= dyMouse / 20;
+                if (mouse.x !== null) {
+                    const dx = mouse.x - p.x, dy = mouse.y - p.y;
+                    if (dx * dx + dy * dy < mouse.radiusSq) { p.x -= dx / 20; p.y -= dy / 20; }
                 }
-
-                p.x += p.vx;
-                p.y += p.vy;
-                if (p.x < 0) p.x = canvas.width;
-                if (p.x > canvas.width) p.x = 0;
-                if (p.y < 0) p.y = canvas.height;
-                if (p.y > canvas.height) p.y = 0;
-
+                p.x = (p.x + p.vx + canvas.width) % canvas.width;
+                p.y = (p.y + p.vy + canvas.height) % canvas.height;
                 ctx.beginPath();
                 ctx.fillStyle = 'rgba(120,90,255,0.9)';
                 ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
@@ -424,8 +419,9 @@ document.addEventListener('DOMContentLoaded', async function () {
             for (let i = 0; i < particles.length; i++) {
                 for (let j = i + 1; j < particles.length; j++) {
                     const a = particles[i], b = particles[j];
-                    const d = Math.sqrt((a.x - b.x) ** 2 + (a.y - b.y) ** 2);
-                    if (d < 110) {
+                    const dSq = (a.x - b.x) ** 2 + (a.y - b.y) ** 2;
+                    if (dSq < 12100) {
+                        const d = Math.sqrt(dSq);
                         ctx.beginPath();
                         ctx.strokeStyle = `rgba(6,182,212,${0.12 - d / 900})`;
                         ctx.lineWidth = 1;
@@ -435,9 +431,12 @@ document.addEventListener('DOMContentLoaded', async function () {
                     }
                 }
             }
-            requestAnimationFrame(drawParticles);
+            rafId = requestAnimationFrame(drawParticles);
         };
-        drawParticles();
+        const kickHero = () => { if (visible && !document.hidden && !rafId) rafId = requestAnimationFrame(drawParticles); };
+        document.addEventListener('visibilitychange', kickHero);
+        new IntersectionObserver(([e]) => { visible = e.isIntersecting; kickHero(); }).observe(canvas);
+        kickHero();
 
         if (typeof gsap !== 'undefined') {
             gsap.registerPlugin(ScrollTrigger);
@@ -486,49 +485,45 @@ document.addEventListener('DOMContentLoaded', async function () {
 
     //  Footer Styles 
 
-    // Particle/Nebula JS 
-
+    // Footer Particle/Nebula Canvas (viewport-aware & low-end optimized)
     const canvas = document.getElementById('footerCanvas');
-    const ctx = canvas.getContext('2d');
-    let particles = [];
-    let w, h;
+    if (canvas && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const ctx = canvas.getContext('2d');
+        const lowEnd = (navigator.hardwareConcurrency || 4) <= 2 || (navigator.deviceMemory || 4) <= 2;
+        const count = (lowEnd || window.innerWidth < 640) ? 16 : 34;
+        let particles = [], w = 0, h = 0, rafId = null, inView = false;
 
-    function initCanvas() {
-        w = canvas.width = canvas.offsetWidth;
-        h = canvas.height = canvas.offsetHeight;
-        particles = [];
-        for (let i = 0; i < 60; i++) {
-            particles.push({
-                x: Math.random() * w,
-                y: Math.random() * h,
-                r: Math.random() * 2 + 1,
-                dx: (Math.random() - 0.5) * 0.3,
-                dy: (Math.random() - 0.5) * 0.3,
+        const initCanvas = () => {
+            w = canvas.width = canvas.offsetWidth;
+            h = canvas.height = canvas.offsetHeight;
+            particles = Array.from({ length: count }, () => ({
+                x: Math.random() * w, y: Math.random() * h, r: Math.random() * 2 + 1,
+                dx: (Math.random() - 0.5) * 0.3, dy: (Math.random() - 0.5) * 0.3,
                 alpha: Math.random() * 0.5 + 0.2,
                 color: `hsla(${Math.random() * 360}, 70%, 60%, 0.6)`
-            });
-        }
+            }));
+        };
+        const draw = () => {
+            if (!inView || document.hidden) { rafId = null; return; }
+            ctx.clearRect(0, 0, w, h);
+            for (const p of particles) {
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = p.color;
+                ctx.globalAlpha = p.alpha;
+                ctx.fill();
+                p.x += p.dx; p.y += p.dy;
+                if (p.x < 0 || p.x > w) p.dx *= -1;
+                if (p.y < 0 || p.y > h) p.dy *= -1;
+            }
+            rafId = requestAnimationFrame(draw);
+        };
+        const kick = () => { if (inView && !document.hidden && !rafId) rafId = requestAnimationFrame(draw); };
+        initCanvas();
+        window.addEventListener('resize', initCanvas, { passive: true });
+        document.addEventListener('visibilitychange', kick);
+        new IntersectionObserver(([e]) => { inView = e.isIntersecting; kick(); }).observe(canvas);
     }
-
-    function draw() {
-        ctx.clearRect(0, 0, w, h);
-        for (let p of particles) {
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-            ctx.fillStyle = p.color;
-            ctx.globalAlpha = p.alpha;
-            ctx.fill();
-            p.x += p.dx;
-            p.y += p.dy;
-            if (p.x < 0 || p.x > w) p.dx *= -1;
-            if (p.y < 0 || p.y > h) p.dy *= -1;
-        }
-        requestAnimationFrame(draw);
-    }
-
-    window.addEventListener('resize', initCanvas);
-    initCanvas();
-    draw();
 
 
     // ... (All code above initEventListeners remains the same) ...

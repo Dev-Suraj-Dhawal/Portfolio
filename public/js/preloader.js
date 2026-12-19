@@ -6,36 +6,39 @@ document.addEventListener("DOMContentLoaded", () => {
     const terminalOutput = document.getElementById("terminal-output");
     const progressBar = document.getElementById("cyber-progress");
 
-    // =========================================
-    // 1. MATRIX RAIN ENGINE
-    // =========================================
-    matrixCanvas.width = window.innerWidth;
-    matrixCanvas.height = window.innerHeight;
+    const isLowEnd = (navigator.hardwareConcurrency || 4) <= 2 || (navigator.deviceMemory || 4) <= 2;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let matrixRafId = null;
 
-    // Authentic 1999 Half-width Katakana + Latin + Numerals
-    const chars = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZｦｧｨｩｪｫｬｭｮｯｰｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ'.split('');
-    const fontSize = 14;
-    let columns = Math.floor(matrixCanvas.width / fontSize);
-    let drops = new Array(columns).fill(1);
+    // =========================================
+    // 1. MATRIX RAIN ENGINE (auto-stops after boot)
+    // =========================================
+    const chars = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZｦｧｨｩｪｫｬｭｮｯｰｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ';
+    const fontSize = isLowEnd ? 18 : 14;
+    let columns = 0;
+    let drops = [];
+
+    const sizeMatrix = () => {
+        matrixCanvas.width = window.innerWidth;
+        matrixCanvas.height = window.innerHeight;
+        columns = Math.floor(matrixCanvas.width / fontSize);
+        drops = new Array(columns).fill(1);
+    };
+    sizeMatrix();
 
     function drawMatrix() {
-        mCtx.fillStyle = 'rgba(3, 7, 18, 0.15)'; // Matches the #030712 bg
+        mCtx.fillStyle = 'rgba(3, 7, 18, 0.15)';
         mCtx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
         mCtx.fillStyle = '#06b6d4';
         mCtx.font = fontSize + 'px monospace';
-
         for (let i = 0; i < drops.length; i++) {
-            const text = chars[Math.floor(Math.random() * chars.length)];
-            mCtx.fillText(text, i * fontSize, drops[i] * fontSize);
-
-            if (drops[i] * fontSize > matrixCanvas.height && Math.random() > 0.975) {
-                drops[i] = 0;
-            }
+            mCtx.fillText(chars[(Math.random() * chars.length) | 0], i * fontSize, drops[i] * fontSize);
+            if (drops[i] * fontSize > matrixCanvas.height && Math.random() > 0.975) drops[i] = 0;
             drops[i]++;
         }
-        requestAnimationFrame(drawMatrix);
+        matrixRafId = requestAnimationFrame(drawMatrix);
     }
-    drawMatrix();
+    if (!prefersReducedMotion && !isLowEnd) drawMatrix();
 
     // =========================================
     // 2. SCRAMBLE TEXT EFFECT
@@ -168,12 +171,17 @@ document.addEventListener("DOMContentLoaded", () => {
     // 6. SHUTDOWN & PORTFOLIO INITIATION
     // =========================================
     function finalizeBoot() {
-        clearInterval(hudInterval); // Kill live telemetry
-        
+        clearInterval(hudInterval);
+        if (matrixRafId) {
+            cancelAnimationFrame(matrixRafId);
+            matrixRafId = null;
+        }
+        window.removeEventListener('resize', sizeMatrix);
+
         scrambleText.classList.remove("glitch-text", "active");
         scrambleText.classList.add("text-white", "drop-shadow-[0_0_20px_#fff]");
         scrambleText.innerText = "UNLOCKED";
-        
+
         const div = document.createElement("div");
         div.innerHTML = `<br><span class="font-bold text-white bg-green-600 px-2 py-1">ACCESS GRANTED: SURAJ DHAWAL</span>`;
         terminalOutput.appendChild(div);
@@ -181,19 +189,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
         setTimeout(() => {
             preloader.classList.add("crt-power-off");
-            
             setTimeout(() => {
                 preloader.style.display = "none";
                 document.body.classList.remove("overflow-hidden");
-            }, 600);
-        }, 1000);
+            }, 450);
+        }, isLowEnd ? 250 : 650);
     }
 
-    // Keep Canvas sized correctly on resize
-    window.addEventListener('resize', () => {
-        matrixCanvas.width = window.innerWidth;
-        matrixCanvas.height = window.innerHeight;
-        columns = Math.floor(matrixCanvas.width / fontSize);
-        drops = new Array(columns).fill(1);
-    });
+    window.addEventListener('resize', sizeMatrix);
 });
