@@ -289,7 +289,7 @@ body {
   .doom-mask-half {
       position: absolute;
       inset: 0;
-      z-index: 2;
+      z-index: 10;
       display: block;
       transition: transform 0.9s cubic-bezier(0.7, 0, 0.2, 1), opacity 0.75s ease 0.1s;
       will-change: transform, opacity;
@@ -328,7 +328,7 @@ body {
       top: 0;
       bottom: 0;
       left: 50%;
-      z-index: 5;
+      z-index: 15;
       width: 2px;
       transform: translateX(-50%) scaleY(0);
       background: linear-gradient(to bottom, transparent, #34d399, #ecfdf5, #34d399, transparent);
@@ -455,17 +455,17 @@ body {
   }
 
   .doom-vfx-ring-outer {
-      width: 98%;
-      height: 98%;
+      width: 100%;
+      height: 100%;
       border: 1.5px dashed rgba(52, 211, 153, 0.42);
       animation: doomRingSpin 22s linear infinite;
   }
 
   .doom-vfx-ring-inner {
-      width: 85%;
-      height: 85%;
-      border: 1px solid rgba(34, 211, 238, 0.25);
-      border-top-color: rgba(110, 231, 183, 0.78);
+      width: 93%;
+      height: 93%;
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      border-top-color: rgba(110, 231, 183, 0.8);
       border-bottom-color: rgba(167, 139, 250, 0.55);
       animation: doomRingSpinRev 12s linear infinite;
   }
@@ -562,15 +562,15 @@ body {
 
   .doom-real-img {
       filter: contrast(1.06) saturate(1.12) brightness(0.98);
-      transform: scale(1.06);
-      -webkit-mask-image: radial-gradient(ellipse 36% 45% at 50% 47%, #000 68%, transparent 100%);
-      mask-image: radial-gradient(ellipse 36% 45% at 50% 47%, #000 68%, transparent 100%);
+      transform: scale(1.04);
+      -webkit-mask-image: radial-gradient(ellipse 37% 46% at 50% 48%, #000 84%, transparent 100%);
+      mask-image: radial-gradient(ellipse 37% 46% at 50% 48%, #000 84%, transparent 100%);
       transition: filter 0.35s ease, transform 0.45s ease;
   }
 
   .doom-real-3d:hover .doom-real-img {
       filter: contrast(1.12) saturate(1.22) brightness(1.04);
-      transform: scale(1.09);
+      transform: scale(1.07);
   }
 
   /* Aligned Glowing Eye & Mouthpiece Blooms (matched to real mask proportions) */
