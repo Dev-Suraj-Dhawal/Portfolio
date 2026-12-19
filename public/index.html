@@ -752,49 +752,42 @@
                 </div>
             </section>
         </main>
-        <!-- Minimal Modern Footer with animated nebula background -->
-        <footer class="relative w-full bg-gradient-to-b from-[#071026]/95 to-[#040915] text-slate-300 border-t border-white/10 overflow-hidden">
-            <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/45 to-transparent"></div>
-            <canvas id="footerCanvas" class="absolute inset-0 w-full h-full z-0 pointer-events-none opacity-60"></canvas>
+        <!-- Footer with animated nebula background -->
+        <footer
+            class="relative w-full bg-gradient-to-r from-[#0f1123] to-[#071026] text-slate-300 px-6 py-10 sm:py-12 flex flex-col sm:flex-row items-center justify-between gap-6 sm:gap-0 border-t border-white/10 overflow-hidden">
+            <!-- Nebula/Particle Canvas -->
+            <canvas id="footerCanvas" class="absolute inset-0 w-full h-full z-0 pointer-events-none"></canvas>
 
-            <div class="site-footer-inner">
-                <div class="site-footer-bar">
-                    <!-- Copyright -->
-                    <p class="text-xs sm:text-sm text-slate-400">
-                        © 2026 <span class="font-semibold text-slate-200">Suraj Dhawal</span>
-                    </p>
+            <!-- Left: Branding / Copyright -->
+            <div class="relative z-10 text-center sm:text-left text-sm sm:text-base">
+                <span class="font-semibold animate-bounce-slow">© 2026 <span class="name"> SURAJ DHAWAL</span></span> •
+                <span class="animate-fade-text">Built with modern web tech</span>
+            </div>
 
-                    <!-- Social Icons -->
-                    <div class="site-footer-socials">
-                        <a href="https://github.com/Dev-Suraj-Dhawal" target="_blank" rel="noopener noreferrer"
-                            aria-label="GitHub" title="GitHub"
-                            class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 hover:text-white hover:border-cyan-400/50 hover:bg-cyan-500/10 hover:-translate-y-0.5 transition-all text-sm">
-                            <i class="fa-brands fa-github"></i>
-                        </a>
-                        <a href="https://www.linkedin.com/in/suraj-dhawal-25055a2a5/" target="_blank" rel="noopener noreferrer"
-                            aria-label="LinkedIn" title="LinkedIn"
-                            class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 hover:text-cyan-300 hover:border-cyan-400/50 hover:bg-cyan-500/10 hover:-translate-y-0.5 transition-all text-sm">
-                            <i class="fa-brands fa-linkedin-in"></i>
-                        </a>
-                        <a href="mailto:contact.activedeveloper@gmail.com"
-                            aria-label="Email" title="Email"
-                            class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 hover:text-violet-300 hover:border-violet-400/50 hover:bg-violet-500/10 hover:-translate-y-0.5 transition-all text-sm">
-                            <i class="fa-solid fa-envelope"></i>
-                        </a>
-                        <a href="https://www.youtube.com/@Active_Developer" target="_blank" rel="noopener noreferrer"
-                            aria-label="YouTube" title="YouTube"
-                            class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 hover:text-rose-300 hover:border-rose-400/50 hover:bg-rose-500/10 hover:-translate-y-0.5 transition-all text-sm">
-                            <i class="fa-brands fa-youtube"></i>
-                        </a>
-                    </div>
+            <!-- Right: Social / Interactive Links -->
+            <div class="relative z-10 flex flex-wrap justify-center sm:justify-end gap-5">
+                <!-- GitHub -->
+                <a href="https://github.com/Dev-Suraj-Dhawal" target="_blank" class="social-icon" title="GitHub"
+                    aria-label="GitHub">
+                    <i class="fa-brands fa-github fa-lg"></i>
+                </a>
 
-                    <!-- Back to Top -->
-                    <a href="#hero" aria-label="Back to top"
-                        class="group inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-slate-300 hover:text-cyan-300 hover:border-cyan-400/45 hover:bg-cyan-500/10 transition-all">
-                        <span>Top</span>
-                        <i class="fa-solid fa-arrow-up text-[10px] group-hover:-translate-y-0.5 transition-transform"></i>
-                    </a>
-                </div>
+                <!-- LinkedIn -->
+                <a href="https://linkedin.com/in/suraj-dhawal" target="_blank" class="social-icon" title="LinkedIn"
+                    aria-label="LinkedIn">
+                    <i class="fa-brands fa-linkedin fa-lg"></i>
+                </a>
+
+                <!-- Email -->
+                <a href="mailto:contact.activedeveloper@gmail.com" class="social-icon" title="Email" aria-label="Email">
+                    <i class="fa-solid fa-envelope fa-lg"></i>
+                </a>
+
+                <!-- YouTube -->
+                <a href="https://www.youtube.com/@Active_Developer" target="_blank" class="social-icon" title="YouTube"
+                    aria-label="YouTube">
+                    <i class="fa-brands fa-youtube fa-lg"></i>
+                </a>
             </div>
         </footer>
 
