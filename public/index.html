@@ -83,7 +83,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 
-    <!-- Primary Minified CSS (removed duplicate stale style.css) -->
+    <!-- CSS (style.css loaded first to preserve legacy About/profile styles; production.min.css takes precedence) -->
+    <link rel="stylesheet" href="/css/style.css?v=2.0">
     <link rel="stylesheet" href="/css/production.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
