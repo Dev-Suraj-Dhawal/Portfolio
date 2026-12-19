@@ -752,42 +752,67 @@
                 </div>
             </section>
         </main>
-        <!-- Footer with animated nebula background -->
-        <footer
-            class="relative w-full bg-gradient-to-r from-[#0f1123] to-[#071026] text-slate-300 px-6 py-10 sm:py-12 flex flex-col sm:flex-row items-center justify-between gap-6 sm:gap-0 border-t border-white/10 overflow-hidden">
+        <!-- Custom Geometric Footer with animated nebula background -->
+        <footer class="sketch-footer">
             <!-- Nebula/Particle Canvas -->
-            <canvas id="footerCanvas" class="absolute inset-0 w-full h-full z-0 pointer-events-none"></canvas>
+            <canvas id="footerCanvas" class="absolute inset-0 w-full h-full z-0 pointer-events-none opacity-65"></canvas>
 
-            <!-- Left: Branding / Copyright -->
-            <div class="relative z-10 text-center sm:text-left text-sm sm:text-base">
-                <span class="font-semibold animate-bounce-slow">© 2026 <span class="name"> SURAJ DHAWAL</span></span> •
-                <span class="animate-fade-text">Built with modern web tech</span>
-            </div>
+            <div class="sketch-footer-shell">
+                <!-- Top Metallic Rim Strip -->
+                <div class="sketch-footer-topband"></div>
 
-            <!-- Right: Social / Interactive Links -->
-            <div class="relative z-10 flex flex-wrap justify-center sm:justify-end gap-5">
-                <!-- GitHub -->
-                <a href="https://github.com/Dev-Suraj-Dhawal" target="_blank" class="social-icon" title="GitHub"
-                    aria-label="GitHub">
-                    <i class="fa-brands fa-github fa-lg"></i>
-                </a>
+                <!-- Bottom-Left Diagonal Corner Accent -->
+                <span class="sketch-footer-corner" aria-hidden="true"></span>
 
-                <!-- LinkedIn -->
-                <a href="https://linkedin.com/in/suraj-dhawal" target="_blank" class="social-icon" title="LinkedIn"
-                    aria-label="LinkedIn">
-                    <i class="fa-brands fa-linkedin fa-lg"></i>
-                </a>
+                <div class="sketch-footer-body">
+                    <!-- Left: 3D Geometric Cube Emblem + Branding -->
+                    <a href="#hero" class="sketch-footer-brand">
+                        <svg class="sketch-cube-wrap" viewBox="0 0 56 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="cubeTopGrad" x1="8" y1="6" x2="48" y2="28" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#22d3ee" />
+                                    <stop offset="100%" stop-color="#a78bfa" />
+                                </linearGradient>
+                                <linearGradient id="cubeBodyGrad" x1="8" y1="22" x2="48" y2="54" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#172a52" />
+                                    <stop offset="100%" stop-color="#071026" />
+                                </linearGradient>
+                            </defs>
+                            <!-- Outer Chevron/Diamond Cap -->
+                            <polygon points="28,3 50,18 28,33 6,18" fill="none" stroke="url(#cubeTopGrad)" stroke-width="2.4" stroke-linejoin="round" />
+                            <!-- Inner Floating Diamond -->
+                            <polygon points="28,9 43,19 28,29 13,19" fill="url(#cubeTopGrad)" fill-opacity="0.28" stroke="#67e8f9" stroke-width="1.5" stroke-linejoin="round" />
+                            <!-- Hexagonal Cube Base -->
+                            <polygon points="11,22 28,33 45,22 45,42 28,55 11,42" fill="url(#cubeBodyGrad)" stroke="#06b6d4" stroke-opacity="0.7" stroke-width="2" stroke-linejoin="round" />
+                            <!-- Center Spine Highlight -->
+                            <line x1="28" y1="33" x2="28" y2="55" stroke="#a78bfa" stroke-opacity="0.65" stroke-width="1.5" />
+                        </svg>
+                        <div class="text-left">
+                            <div class="text-sm sm:text-base font-bold tracking-wide text-slate-100">Suraj Dhawal</div>
+                            <div class="text-xs text-slate-400">© 2026 • All rights reserved</div>
+                        </div>
+                    </a>
 
-                <!-- Email -->
-                <a href="mailto:contact.activedeveloper@gmail.com" class="social-icon" title="Email" aria-label="Email">
-                    <i class="fa-solid fa-envelope fa-lg"></i>
-                </a>
-
-                <!-- YouTube -->
-                <a href="https://www.youtube.com/@Active_Developer" target="_blank" class="social-icon" title="YouTube"
-                    aria-label="YouTube">
-                    <i class="fa-brands fa-youtube fa-lg"></i>
-                </a>
+                    <!-- Right: Rounded Pill Dock with 4 Pentagon Social Badges -->
+                    <div class="sketch-social-dock">
+                        <a href="https://github.com/Dev-Suraj-Dhawal" target="_blank" rel="noopener noreferrer"
+                            class="sketch-pentagon" title="GitHub" aria-label="GitHub">
+                            <span class="sketch-pentagon-inner"><i class="fa-brands fa-github"></i></span>
+                        </a>
+                        <a href="https://www.linkedin.com/in/suraj-dhawal-25055a2a5/" target="_blank" rel="noopener noreferrer"
+                            class="sketch-pentagon" title="LinkedIn" aria-label="LinkedIn">
+                            <span class="sketch-pentagon-inner"><i class="fa-brands fa-linkedin-in"></i></span>
+                        </a>
+                        <a href="mailto:contact.activedeveloper@gmail.com"
+                            class="sketch-pentagon" title="Email" aria-label="Email">
+                            <span class="sketch-pentagon-inner"><i class="fa-solid fa-envelope"></i></span>
+                        </a>
+                        <a href="https://www.youtube.com/@Active_Developer" target="_blank" rel="noopener noreferrer"
+                            class="sketch-pentagon" title="YouTube" aria-label="YouTube">
+                            <span class="sketch-pentagon-inner"><i class="fa-brands fa-youtube"></i></span>
+                        </a>
+                    </div>
+                </div>
             </div>
         </footer>
 
