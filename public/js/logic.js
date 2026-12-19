@@ -654,6 +654,26 @@ document.addEventListener('DOMContentLoaded', async function () {
         doomVaultBtn?.addEventListener('click', toggleDoomVault);
         doomMaskTrigger?.addEventListener('click', toggleDoomVault);
 
+        // Real-Time 3D Perspective Tilt & Specular Glare on Doom Mask
+        doomMaskTrigger?.addEventListener('mousemove', e => {
+            const rect = doomMaskTrigger.getBoundingClientRect();
+            const px = (e.clientX - rect.left) / rect.width;
+            const py = (e.clientY - rect.top) / rect.height;
+            const rx = (0.5 - py) * 18;
+            const ry = (px - 0.5) * 18;
+            doomMaskTrigger.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
+            doomMaskTrigger.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
+            doomMaskTrigger.style.setProperty('--gx', `${(px * 100).toFixed(1)}%`);
+            doomMaskTrigger.style.setProperty('--gy', `${(py * 100).toFixed(1)}%`);
+        });
+
+        doomMaskTrigger?.addEventListener('mouseleave', () => {
+            doomMaskTrigger.style.setProperty('--rx', '0deg');
+            doomMaskTrigger.style.setProperty('--ry', '0deg');
+            doomMaskTrigger.style.setProperty('--gx', '50%');
+            doomMaskTrigger.style.setProperty('--gy', '50%');
+        });
+
 
 
         // Project Modal
