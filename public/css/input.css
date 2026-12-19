@@ -289,6 +289,7 @@ body {
   .doom-mask-half {
       position: absolute;
       inset: 0;
+      z-index: 2;
       display: block;
       transition: transform 0.9s cubic-bezier(0.7, 0, 0.2, 1), opacity 0.75s ease 0.1s;
       will-change: transform, opacity;
@@ -327,6 +328,7 @@ body {
       top: 0;
       bottom: 0;
       left: 50%;
+      z-index: 5;
       width: 2px;
       transform: translateX(-50%) scaleY(0);
       background: linear-gradient(to bottom, transparent, #34d399, #ecfdf5, #34d399, transparent);
@@ -446,23 +448,24 @@ body {
       position: absolute;
       left: 50%;
       top: 50%;
+      z-index: 0;
       border-radius: 50%;
       pointer-events: none;
       transform: translate(-50%, -50%);
   }
 
   .doom-vfx-ring-outer {
-      width: 92%;
-      height: 92%;
-      border: 1.5px dashed rgba(52, 211, 153, 0.38);
+      width: 98%;
+      height: 98%;
+      border: 1.5px dashed rgba(52, 211, 153, 0.42);
       animation: doomRingSpin 22s linear infinite;
   }
 
   .doom-vfx-ring-inner {
-      width: 74%;
-      height: 74%;
+      width: 85%;
+      height: 85%;
       border: 1px solid rgba(34, 211, 238, 0.25);
-      border-top-color: rgba(110, 231, 183, 0.75);
+      border-top-color: rgba(110, 231, 183, 0.78);
       border-bottom-color: rgba(167, 139, 250, 0.55);
       animation: doomRingSpinRev 12s linear infinite;
   }
@@ -481,6 +484,7 @@ body {
   .doom-armor-glint {
       position: absolute;
       inset: 0;
+      z-index: 4;
       background: linear-gradient(120deg, transparent 35%, rgba(255, 255, 255, 0.14) 50%, transparent 65%);
       transform: translateX(-120%);
       pointer-events: none;
@@ -495,6 +499,7 @@ body {
   /* Floating Reactor Embers */
   .doom-spark {
       position: absolute;
+      z-index: 4;
       width: 4px;
       height: 4px;
       border-radius: 50%;
@@ -571,6 +576,7 @@ body {
   /* Aligned Glowing Eye & Mouthpiece Blooms (matched to real mask proportions) */
   .doom-eye-bloom {
       position: absolute;
+      z-index: 4;
       top: 41.5%;
       width: 17%;
       height: 11%;
@@ -586,6 +592,7 @@ body {
 
   .doom-mouth-bloom {
       position: absolute;
+      z-index: 4;
       top: 64.5%;
       left: 39%;
       width: 22%;
@@ -607,6 +614,7 @@ body {
   .doom-spec-glare {
       position: absolute;
       inset: 0;
+      z-index: 4;
       background: radial-gradient(circle at var(--gx) var(--gy), rgba(255, 255, 255, 0.24) 0%, rgba(52, 211, 153, 0.12) 26%, transparent 60%);
       mix-blend-mode: overlay;
       opacity: 0;
