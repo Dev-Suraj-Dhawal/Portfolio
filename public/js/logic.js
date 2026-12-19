@@ -629,6 +629,36 @@ document.addEventListener('DOMContentLoaded', async function () {
         const doomVaultLabel = document.getElementById('doomVaultLabel');
         const doomVaultIcon = document.getElementById('doomVaultIcon');
         const doomShockwave = document.getElementById('doomShockwave');
+        const doomNameplate = document.getElementById('doomNameplate');
+        const doomEyes = doomMaskTrigger ? doomMaskTrigger.querySelectorAll('.doom-eye-bloom') : [];
+
+        // Subtle Synthesized Metallic Unlatch + Low Hum (Web Audio API)
+        const playDoomSfx = (opening) => {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+                const now = ctx.currentTime;
+
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(opening ? 130 : 210, now);
+                osc.frequency.exponentialRampToValueAtTime(opening ? 48 : 92, now + 0.38);
+
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.linearRampToValueAtTime(0.08, now + 0.03);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.45);
+                osc.onended = () => ctx.close();
+            } catch (_) {
+                // Ignore audio errors if blocked
+            }
+        };
 
         const toggleDoomVault = () => {
             if (!doomVault || !doomVaultBtn) return;
@@ -636,6 +666,14 @@ document.addEventListener('DOMContentLoaded', async function () {
             const nextState = !isOpen;
             doomVault.setAttribute('data-open', String(nextState));
             doomVaultBtn.setAttribute('aria-expanded', String(nextState));
+            doomNameplate?.classList.toggle('is-visible', nextState);
+            doomNameplate?.setAttribute('aria-hidden', String(!nextState));
+            playDoomSfx(nextState);
+
+            doomVault.classList.remove('is-shaking');
+            void doomVault.offsetWidth;
+            doomVault.classList.add('is-shaking');
+
             if (doomShockwave) {
                 doomShockwave.classList.remove('is-bursting');
                 void doomShockwave.offsetWidth;
@@ -654,17 +692,23 @@ document.addEventListener('DOMContentLoaded', async function () {
         doomVaultBtn?.addEventListener('click', toggleDoomVault);
         doomMaskTrigger?.addEventListener('click', toggleDoomVault);
 
-        // Real-Time 3D Perspective Tilt & Specular Glare on Doom Mask
+        // Real-Time 3D Perspective Tilt, Eye-Tracking & Specular Glare on Doom Mask
         doomMaskTrigger?.addEventListener('mousemove', e => {
             const rect = doomMaskTrigger.getBoundingClientRect();
             const px = (e.clientX - rect.left) / rect.width;
             const py = (e.clientY - rect.top) / rect.height;
             const rx = (0.5 - py) * 18;
             const ry = (px - 0.5) * 18;
+            const ex = (px - 0.5) * 8;
+            const ey = (py - 0.5) * 6;
             doomMaskTrigger.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
             doomMaskTrigger.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
             doomMaskTrigger.style.setProperty('--gx', `${(px * 100).toFixed(1)}%`);
             doomMaskTrigger.style.setProperty('--gy', `${(py * 100).toFixed(1)}%`);
+            doomEyes.forEach(eye => {
+                eye.style.setProperty('--ex', `${ex.toFixed(1)}px`);
+                eye.style.setProperty('--ey', `${ey.toFixed(1)}px`);
+            });
         });
 
         doomMaskTrigger?.addEventListener('mouseleave', () => {
@@ -672,6 +716,10 @@ document.addEventListener('DOMContentLoaded', async function () {
             doomMaskTrigger.style.setProperty('--ry', '0deg');
             doomMaskTrigger.style.setProperty('--gx', '50%');
             doomMaskTrigger.style.setProperty('--gy', '50%');
+            doomEyes.forEach(eye => {
+                eye.style.setProperty('--ex', '0px');
+                eye.style.setProperty('--ey', '0px');
+            });
         });
 
 

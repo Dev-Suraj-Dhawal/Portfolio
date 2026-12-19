@@ -604,13 +604,32 @@
                                 <span class="doom-spark doom-spark-5"></span>
                                 <span class="doom-spark doom-spark-6"></span>
 
-                                <!-- VFX Overlays: Armor Glint & Energy Seam -->
+                                <!-- VFX Overlays: Fracture Vein, Armor Glint & Energy Seam -->
+                                <svg class="doom-fracture-svg" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true">
+                                    <path d="M50 0 L47 42 L53 76 L48 118 L54 152 L46 192 L52 228 L49 266 L50 300" fill="none" stroke="url(#doomFracGrad)" stroke-width="1.6" />
+                                    <defs>
+                                        <linearGradient id="doomFracGrad" x1="50" y1="0" x2="50" y2="300" gradientUnits="userSpaceOnUse">
+                                            <stop offset="0%" stop-color="#34d399" stop-opacity="0" />
+                                            <stop offset="28%" stop-color="#6ee7b7" stop-opacity="0.95" />
+                                            <stop offset="50%" stop-color="#ecfdf5" stop-opacity="1" />
+                                            <stop offset="75%" stop-color="#34d399" stop-opacity="0.9" />
+                                            <stop offset="100%" stop-color="#10b981" stop-opacity="0" />
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
                                 <span class="doom-armor-glint"></span>
                                 <span class="doom-mask-seam"></span>
                             </button>
 
                             <!-- Shockwave Burst Ring on Reveal -->
                             <span id="doomShockwave" class="doom-shockwave" aria-hidden="true"></span>
+                        </div>
+
+                        <!-- Minimalist Nameplate (visible only when mask is open) -->
+                        <div id="doomNameplate" class="doom-nameplate" aria-hidden="true">
+                            <span class="font-semibold tracking-wide text-slate-100">Suraj Dhawal</span>
+                            <span class="text-slate-500">•</span>
+                            <span class="text-cyan-300/90">Frontend &amp; Software Engineer</span>
                         </div>
 
                         <!-- Custom Doomsday Toggle Button -->
