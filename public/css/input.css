@@ -778,3 +778,13 @@ body {
       100% { filter: drop-shadow(0 0 20px rgba(6, 182, 212, 0.22)) drop-shadow(0 0 32px rgba(167, 139, 250, 0.14)) blur(0); }
   }
 }
+
+/* Reduced motion & low-end device comfort */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
