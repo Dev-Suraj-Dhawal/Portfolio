@@ -554,35 +554,58 @@
                         </ul>
                     </div>
 
-                    <!-- RIGHT COLUMN: Exactly 50% width (md:w-1/2) for perfect row alignment -->
-                    <!-- FIXED: Added 'mt-16 md:mt-0' to clear the orbit rings on mobile! -->
-                    <div class="w-full md:w-1/2 flex justify-center items-center mt-16 md:mt-0 mb-10 md:mb-0 relative">
-                        <div class="premium-profile-card">
+                    <!-- RIGHT COLUMN: Doom Mask Profile Vault -->
+                    <div class="w-full md:w-1/2 flex flex-col justify-center items-center mt-16 md:mt-0 mb-10 md:mb-0 relative gap-6">
+                        <div id="doomProfileVault" class="doom-vault" data-open="false">
+                            <!-- Existing Profile Card (preserved as-is inside the vault) -->
+                            <div class="doom-vault-profile">
+                                <div class="premium-profile-card">
 
-                            <!-- Ambient and Orbit Rings -->
-                            <div class="profile-glow"></div>
-                            <div class="profile-orbit-dashed"></div>
-                            <div class="profile-orbit-solid"></div>
+                                    <!-- Ambient and Orbit Rings -->
+                                    <div class="profile-glow"></div>
+                                    <div class="profile-orbit-dashed"></div>
+                                    <div class="profile-orbit-solid"></div>
 
-                            <!-- Image Container -->
-                            <div class="profile-frame">
-                                <div class="profile-mask">
-                                    <img src="/profile" alt="Suraj Dhawal Profile" class="profile-img" />
-                                    <div class="profile-inner-shadow"></div>
-                                    <div class="profile-shine"></div>
+                                    <!-- Image Container -->
+                                    <div class="profile-frame">
+                                        <div class="profile-mask">
+                                            <img src="/profile" alt="Suraj Dhawal Profile" class="profile-img" />
+                                            <div class="profile-inner-shadow"></div>
+                                            <div class="profile-shine"></div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Floating Available Badge -->
+                                    <div class="profile-badge">
+                                        <div class="badge-dot-wrapper">
+                                            <span class="badge-ping"></span>
+                                            <span class="badge-dot"></span>
+                                        </div>
+                                        <span class="badge-text">Available</span>
+                                    </div>
+
                                 </div>
                             </div>
 
-                            <!-- Floating Available Badge -->
-                            <div class="profile-badge">
-                                <div class="badge-dot-wrapper">
-                                    <span class="badge-ping"></span>
-                                    <span class="badge-dot"></span>
-                                </div>
-                                <span class="badge-text">Available</span>
-                            </div>
-
+                            <!-- Split Doctor Doom Mask Shutter Overlay -->
+                            <button type="button" id="doomMaskTrigger" class="doom-mask-overlay" aria-label="Open Doctor Doom mask to reveal profile">
+                                <span class="doom-mask-half doom-mask-left">
+                                    <img src="/assets/doom-mask.jpg" alt="" class="doom-mask-img" loading="lazy" />
+                                </span>
+                                <span class="doom-mask-half doom-mask-right">
+                                    <img src="/assets/doom-mask.jpg" alt="" class="doom-mask-img" loading="lazy" />
+                                </span>
+                                <span class="doom-mask-seam"></span>
+                                <span class="doom-mask-frame"></span>
+                            </button>
                         </div>
+
+                        <!-- Custom Doomsday Toggle Button -->
+                        <button type="button" id="doomVaultBtn" class="doom-action-btn" aria-expanded="false" aria-controls="doomProfileVault">
+                            <span class="doom-btn-glow"></span>
+                            <i class="fa-solid fa-mask text-emerald-300 text-sm" id="doomVaultIcon"></i>
+                            <span id="doomVaultLabel">Reveal Profile</span>
+                        </button>
                     </div>
 
                 </div>

@@ -622,6 +622,32 @@ document.addEventListener('DOMContentLoaded', async function () {
             card.style.setProperty('--y', `${e.clientY - rect.top}px`);
         });
 
+        // Doctor Doom Mask Profile Vault Toggle
+        const doomVault = document.getElementById('doomProfileVault');
+        const doomVaultBtn = document.getElementById('doomVaultBtn');
+        const doomMaskTrigger = document.getElementById('doomMaskTrigger');
+        const doomVaultLabel = document.getElementById('doomVaultLabel');
+        const doomVaultIcon = document.getElementById('doomVaultIcon');
+
+        const toggleDoomVault = () => {
+            if (!doomVault || !doomVaultBtn) return;
+            const isOpen = doomVault.getAttribute('data-open') === 'true';
+            const nextState = !isOpen;
+            doomVault.setAttribute('data-open', String(nextState));
+            doomVaultBtn.setAttribute('aria-expanded', String(nextState));
+            if (doomVaultLabel) {
+                doomVaultLabel.textContent = nextState ? 'Seal Mask' : 'Reveal Profile';
+            }
+            if (doomVaultIcon) {
+                doomVaultIcon.className = nextState
+                    ? 'fa-solid fa-shield-halved text-emerald-300 text-sm'
+                    : 'fa-solid fa-mask text-emerald-300 text-sm';
+            }
+        };
+
+        doomVaultBtn?.addEventListener('click', toggleDoomVault);
+        doomMaskTrigger?.addEventListener('click', toggleDoomVault);
+
 
 
         // Project Modal

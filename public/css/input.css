@@ -235,4 +235,177 @@ body {
       0%, 100% { transform: rotate(3.2deg); }
       50% { transform: rotate(-3.2deg); }
   }
+
+  /* =============================================
+     DOOM MASK PROFILE VAULT
+     ============================================= */
+  .doom-vault {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1200px;
+  }
+
+  .doom-vault-profile {
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease, filter 0.65s ease;
+      transform: scale(0.9);
+      opacity: 0;
+      filter: blur(4px);
+      pointer-events: none;
+  }
+
+  .doom-vault[data-open="true"] .doom-vault-profile {
+      transform: scale(1);
+      opacity: 1;
+      filter: blur(0);
+      pointer-events: auto;
+  }
+
+  .doom-mask-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      perspective: 1100px;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      transition: opacity 0.2s ease 0.75s, visibility 0.2s ease 0.75s;
+      box-shadow:
+          0 0 0 1.5px rgba(34, 197, 94, 0.45),
+          0 16px 40px -10px rgba(0, 0, 0, 0.85),
+          0 0 38px rgba(16, 185, 129, 0.28);
+  }
+
+  .doom-mask-overlay:hover {
+      box-shadow:
+          0 0 0 2px rgba(52, 211, 153, 0.8),
+          0 18px 44px -8px rgba(0, 0, 0, 0.9),
+          0 0 52px rgba(16, 185, 129, 0.48);
+  }
+
+  .doom-vault[data-open="true"] .doom-mask-overlay {
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+  }
+
+  .doom-mask-half {
+      position: absolute;
+      inset: 0;
+      display: block;
+      transition: transform 0.9s cubic-bezier(0.7, 0, 0.2, 1), opacity 0.75s ease 0.1s;
+      will-change: transform, opacity;
+  }
+
+  .doom-mask-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+  }
+
+  .doom-mask-left {
+      clip-path: inset(0 50% 0 0);
+      transform-origin: left center;
+  }
+
+  .doom-mask-right {
+      clip-path: inset(0 0 0 50%);
+      transform-origin: right center;
+  }
+
+  .doom-vault[data-open="true"] .doom-mask-left {
+      transform: translateX(-104%) rotateY(32deg) scale(0.95);
+      opacity: 0;
+  }
+
+  .doom-vault[data-open="true"] .doom-mask-right {
+      transform: translateX(104%) rotateY(-32deg) scale(0.95);
+      opacity: 0;
+  }
+
+  .doom-mask-seam {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      transform: translateX(-50%) scaleY(0);
+      background: linear-gradient(to bottom, transparent, #34d399, #ecfdf5, #34d399, transparent);
+      box-shadow: 0 0 18px #10b981, 0 0 36px #34d399;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+  }
+
+  .doom-mask-overlay:hover .doom-mask-seam {
+      opacity: 0.75;
+      transform: translateX(-50%) scaleY(1);
+  }
+
+  .doom-vault[data-open="true"] .doom-mask-seam {
+      opacity: 0;
+      transform: translateX(-50%) scaleY(1.2);
+  }
+
+  .doom-mask-frame {
+      position: absolute;
+      inset: 0;
+      border-radius: 1.5rem;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 50%, transparent 56%, rgba(4, 9, 21, 0.55) 100%);
+      border: 1px solid rgba(52, 211, 153, 0.32);
+  }
+
+  /* Custom Doomsday Reveal/Seal Button */
+  .doom-action-btn {
+      position: relative;
+      z-index: 30;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.65rem 1.4rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #ecfdf5;
+      background: linear-gradient(135deg, #062116 0%, #0b1734 55%, #07291c 100%);
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      border-radius: 0.5rem;
+      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.22), inset 0 0 14px rgba(16, 185, 129, 0.12);
+  }
+
+  .doom-action-btn:hover {
+      transform: translateY(-2px);
+      border-color: #6ee7b7;
+      color: #ffffff;
+      box-shadow: 0 0 28px rgba(16, 185, 129, 0.45), inset 0 0 18px rgba(52, 211, 153, 0.22);
+  }
+
+  .doom-action-btn:active {
+      transform: translateY(0) scale(0.97);
+  }
+
+  .doom-btn-glow {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, transparent 25%, rgba(52, 211, 153, 0.28) 50%, transparent 75%);
+      transform: translateX(-100%);
+      transition: transform 0.6s ease;
+      pointer-events: none;
+  }
+
+  .doom-action-btn:hover .doom-btn-glow {
+      transform: translateX(100%);
+  }
 }
