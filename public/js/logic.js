@@ -628,6 +628,7 @@ document.addEventListener('DOMContentLoaded', async function () {
         const doomMaskTrigger = document.getElementById('doomMaskTrigger');
         const doomVaultLabel = document.getElementById('doomVaultLabel');
         const doomVaultIcon = document.getElementById('doomVaultIcon');
+        const doomShockwave = document.getElementById('doomShockwave');
 
         const toggleDoomVault = () => {
             if (!doomVault || !doomVaultBtn) return;
@@ -635,6 +636,11 @@ document.addEventListener('DOMContentLoaded', async function () {
             const nextState = !isOpen;
             doomVault.setAttribute('data-open', String(nextState));
             doomVaultBtn.setAttribute('aria-expanded', String(nextState));
+            if (doomShockwave) {
+                doomShockwave.classList.remove('is-bursting');
+                void doomShockwave.offsetWidth;
+                doomShockwave.classList.add('is-bursting');
+            }
             if (doomVaultLabel) {
                 doomVaultLabel.textContent = nextState ? 'Seal Mask' : 'Reveal Profile';
             }
