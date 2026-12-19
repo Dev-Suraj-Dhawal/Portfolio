@@ -155,6 +155,63 @@ body {
   z-index: 0;
 }
 
+/* Modern 3-Column Footer Layout (immune to stale utility overrides) */
+.site-footer-inner {
+  position: relative;
+  z-index: 10;
+  max-width: 72rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 3rem 1.5rem 2rem;
+}
+
+.site-footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+  padding-bottom: 2.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: center;
+}
+
+.site-footer-socials {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.625rem;
+  margin-bottom: 1rem;
+}
+
+.site-footer-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .site-footer-grid {
+    grid-template-columns: 1.5fr 0.85fr 1.15fr;
+    gap: 2.5rem;
+    text-align: left;
+  }
+
+  .site-footer-socials {
+    justify-content: flex-start;
+  }
+
+  .site-footer-brand-desc {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .site-footer-bottom {
+    flex-direction: row;
+  }
+}
+
 
 
 
