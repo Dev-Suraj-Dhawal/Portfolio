@@ -1,309 +1,4 @@
-// const express = require("express");
-// const dotenv = require("dotenv");
-// const cors = require("cors");
-// const path = require("path");
-// const fs = require("fs");
-// const http = require("http");
-// const { Server } = require("socket.io");
-// const jwt = require("jsonwebtoken");
-// const cookieParser = require("cookie-parser");
-// const mongoose = require("mongoose");
-// const { Schema } = mongoose;
-// const multer = require('multer');
-// const sharp = require("sharp");
-// const Profile = require('./public/models/Profile');
-
-// // ============================================
-// // Load environment variables
-// // ============================================
-// dotenv.config();
-
-// // ============================================
-// // Express & Socket.IO Setup
-// // ============================================
-// const app = express();
-// const server = http.createServer(app);
-// const io = new Server(server);
-// const PORT = process.env.PORT || 3000;
-
-// // ============================================
-// // Middleware
-// // ============================================
-// app.use(
-//   cors({
-//     origin: true,
-//     credentials: true,
-//   })
-// );
-// app.use(express.json());
-// app.use(cookieParser());
-// app.use(express.static(path.join(__dirname, "public")));
-
-// // ============================================
-// // Multer setup for profile image upload
-// // ============================================
-// const storage = multer.memoryStorage();
-// const upload = multer({
-//   storage,
-//   limits: { fileSize: 10 * 1024 * 1024 }, // 10MB
-//   fileFilter: (req, file, cb) => {
-//     const allowed = ["image/jpeg", "image/png", "image/webp"];
-//     if (!allowed.includes(file.mimetype)) {
-//       return cb(new Error("Only JPEG, PNG, and WEBP files allowed"));
-//     }
-//     cb(null, true);
-//   },
-// });
-
-// // ============================================
-// // MongoDB Connection (Atlas)
-// // ============================================
-// (async () => {
-//   try {
-//     await mongoose.connect(process.env.MONGO_URI, {
-//       // modern driver options don't need useNewUrlParser/useUnifiedTopology
-//       // those warnings are safe to ignore for now
-//     });
-//     console.log("✅ MongoDB Atlas Connected Successfully...");
-//   } catch (error) {
-//     console.error("❌ MongoDB Connection Failed:", error.message);
-//   }
-// })();
-
-// // ============================================
-// // MongoDB Schema & Model
-// // ============================================
-// const ContactSchema = new Schema({
-//   name: String,
-//   email: String,
-//   message: String,
-//   created_at: { type: Date, default: Date.now },
-// });
-// const MongoContact = mongoose.model("Contact", ContactSchema);
-
-// // ============================================
-// // JWT Authentication Middleware
-// // ============================================
-// function authenticateToken(req, res, next) {
-//   const token =
-//     req.cookies?.auth_token ||
-//     (req.headers["authorization"] &&
-//       req.headers["authorization"].split(" ")[1]);
-//   if (!token) return res.status(401).json({ message: "Access token required" });
-
-//   jwt.verify(token, process.env.JWT_SECRET, (err, user) => {
-//     if (err) return res.status(403).json({ message: "Invalid or expired token" });
-//     req.user = user;
-//     next();
-//   });
-// }
-
-// // ============================================
-// // ROUTES
-// // ============================================
-
-// // Serve main portfolio page
-// app.get("/", (req, res) => {
-//   res.sendFile(path.join(__dirname, "public", "index.html"));
-// });
-
-// // Protected page
-// app.get("/ven.html", authenticateToken, (req, res) => {
-//   res.sendFile(path.join(__dirname, "private", "ven.html"));
-// });
-
-// // Fetch contacts
-// app.get("/contacts", async (req, res) => {
-//   try {
-//     const contacts = await MongoContact.find().sort({ created_at: -1 });
-//     res.json(contacts);
-//   } catch (err) {
-//     console.error("❌ Error fetching contacts:", err);
-//     res.status(500).json({ message: "Error fetching contacts" });
-//   }
-// });
-
-// // ============================================
-// // Fetch Profile Image
-// // Auto-load from local assets if DB empty
-// // Returns binary image
-// // ============================================
-// app.get("/profile", async (req, res) => {
-//   try {
-//     let profile = await Profile.findOne().sort({ created_at: -1 });
-
-//     if (!profile) {
-//       const imgPath = path.join(__dirname, "public", "assets", "b2.png");
-//       if (!fs.existsSync(imgPath)) {
-//         return res.status(404).json({ message: "Local profile image not found" });
-//       }
-
-//       const imgData = fs.readFileSync(imgPath);
-//       const newProfile = new Profile({
-//         name: "Suraj Dhawal",
-//         title: "Full Stack Developer",
-//         profilePic: { data: imgData, contentType: "image/png" },
-//       });
-//       profile = await newProfile.save();
-//       console.log("✅ Local profile image auto-saved to MongoDB Atlas.");
-//     }
-
-//     if (!profile.profilePic || !profile.profilePic.data) {
-//       return res.status(404).json({ message: "Profile picture not found" });
-//     }
-
-//     res.set("Content-Type", profile.profilePic.contentType);
-//     res.send(profile.profilePic.data);
-//   } catch (err) {
-//     console.error("❌ Error fetching profile:", err);
-//     res.status(500).json({ message: "Failed to fetch profile" });
-//   }
-// });
-// // ============================================
-// // ✅ Get Profile Metadata (Secure, Admin-only)
-// // ============================================
-// app.get("/profile/meta", authenticateToken, async (req, res) => {
-//   try {
-//     const profile = await Profile.findOne().sort({ created_at: -1 });
-//     if (!profile) {
-//       return res.status(404).json({ message: "Profile not found" });
-//     }
-
-//     res.json({
-//       name: profile.name,
-//       title: profile.title,
-//       bio: profile.bio,
-//       profilePicUrl: profile.profilePicUrl ? profile.profilePicUrl : "/profile",
-//       created_at: profile.created_at,
-//     });
-//   } catch (err) {
-//     console.error("❌ Error fetching profile metadata:", err);
-//     res.status(500).json({ message: "Failed to fetch profile metadata" });
-//   }
-// });
-
-// // ============================================
-// // Upload Profile Image (JWT-protected + compress via sharp)
-// // - input field name expected: "profilePic"
-// // - requires valid JWT cookie or Authorization header
-// // ============================================
-// app.post("/upload-profile", authenticateToken, upload.single('profilePic'), async (req, res) => {
-//   try {
-//     if (!req.file) return res.status(400).json({ message: "No file uploaded" });
-
-//     // Log admin user who uploaded (from token)
-//     const adminEmail = req.user?.email || "unknown";
-
-//     console.log(`📸 Admin (${adminEmail}) uploaded profile: ${req.file.originalname}`);
-
-//     // compress + convert to webp (max width 800)
-//     const compressedBuffer = await sharp(req.file.buffer)
-//       .resize({ width: 800, withoutEnlargement: true })
-//       .webp({ quality: 90 })
-//       .toBuffer();
-
-//     // remove old profile(s) and save new one (keep only latest)
-//     await Profile.deleteMany({});
-//     const newProfile = new Profile({
-//       name: req.body.name || "Suraj Dhawal",
-//       title: req.body.title || "Full Stack Developer",
-//       profilePic: { data: compressedBuffer, contentType: "image/webp" },
-//       created_at: new Date(),
-//     });
-//     await newProfile.save();
-
-//     console.log("✅ Profile uploaded, optimized and saved to MongoDB.");
-
-//     return res.status(200).json({ success: true, message: "Profile uploaded successfully" });
-//   } catch (err) {
-//     console.error("❌ Error uploading profile:", err);
-//     // Multer file-size error handling
-//     if (err.code === "LIMIT_FILE_SIZE") {
-//       return res.status(413).json({ success: false, message: "File too large. Max 10MB allowed." });
-//     }
-//     return res.status(500).json({ success: false, message: "Failed to upload profile" });
-//   }
-// });
-
-// // ============================================
-// // Save contact (MongoDB + JSON + Real-time)
-// // ============================================
-// app.post("/save", async (req, res) => {
-//   const { name, email, message } = req.body;
-//   if (!name || !email || !message)
-//     return res.status(400).json({ message: "All fields are required." });
-
-//   try {
-//     const newContact = await MongoContact.create({ name, email, message });
-
-//     const filePath = "./data.json";
-//     let database = [];
-//     if (fs.existsSync(filePath)) {
-//       const data = fs.readFileSync(filePath, "utf8");
-//       database = data ? JSON.parse(data) : [];
-//     }
-//     database.push(newContact);
-//     fs.writeFileSync(filePath, JSON.stringify(database, null, 2));
-
-//     const contacts = await MongoContact.find().sort({ created_at: -1 });
-//     io.emit("contacts_update", contacts);
-
-//     res.status(200).json({ message: "Data saved successfully!" });
-//   } catch (err) {
-//     console.error("❌ Error saving contact:", err);
-//     res.status(500).json({ message: "Error saving to database." });
-//   }
-// });
-
-// // ============================================
-// // Socket.IO Live Updates
-// // ============================================
-// io.on("connection", async (socket) => {
-//   console.log("🔌 New client connected:", socket.id);
-//   try {
-//     const contacts = await MongoContact.find().sort({ created_at: -1 });
-//     socket.emit("contacts_update", contacts);
-//   } catch (err) {
-//     console.error("❌ Error sending contacts via socket:", err);
-//   }
-
-//   socket.on("disconnect", () => console.log("❌ Client disconnected:", socket.id));
-// });
-
-// // ============================================
-// // Auth Routes
-// // ============================================
-// const authRoutes = require("./public/routes/auth");
-// app.use("/auth", authRoutes);
-
-// // Protected Admin API
-// app.get("/admin/contacts", authenticateToken, async (req, res) => {
-//   try {
-//     const contacts = await MongoContact.find().sort({ created_at: -1 });
-//     res.json(contacts);
-//   } catch (err) {
-//     res.status(500).json({ message: "Error fetching contacts" });
-//   }
-// });
-
-// // ============================================
-// // Start Server
-// // ============================================
-// server
-//   .listen(PORT, () => console.log(`✅ Server running at http://localhost:${PORT}`))
-//   .on("error", (err) => {
-//     if (err.code === "EADDRINUSE") {
-//       console.warn(`⚠️ Port ${PORT} in use, retrying on port ${PORT + 1}...`);
-//       server.listen(PORT + 1);
-//     } else {
-//       console.error("❌ Server startup error:", err);
-//     }
-//   });
-
-
-
-
-const express = require("express");
+﻿const express = require("express");
 const dotenv = require("dotenv");
 const cors = require("cors");
 const path = require("path");
@@ -334,11 +29,11 @@ const isProduction = NODE_ENV === 'production';
 const requiredEnvVars = ['MONGO_URI', 'JWT_SECRET'];
 const missingEnvVars = requiredEnvVars.filter(varName => !process.env[varName]);
 if (missingEnvVars.length > 0) {
-  console.error(`❌ Missing required environment variables: ${missingEnvVars.join(', ')}`);
+  console.error(`âŒ Missing required environment variables: ${missingEnvVars.join(', ')}`);
   if (isProduction) {
     process.exit(1);
   } else {
-    console.warn('⚠️ Running in development mode with missing env vars');
+    console.warn('âš ï¸ Running in development mode with missing env vars');
   }
 }
 
@@ -460,9 +155,10 @@ const generalLimiter = rateLimit({
 });
 
 // Apply rate limiters
-app.use('/auth/', authLimiter);
+app.use('/auth/login', authLimiter);
 app.use('/save', generalLimiter);
 app.use('/upload-profile', generalLimiter);
+app.use('/contacts', generalLimiter);
 
 // Request logging (only in development or if explicitly enabled)
 if (!isProduction || process.env.ENABLE_REQUEST_LOGS === 'true') {
@@ -476,16 +172,20 @@ if (!isProduction || process.env.ENABLE_REQUEST_LOGS === 'true') {
 // ============================================
 // Middleware
 // ============================================
+app.disable('x-powered-by');
 app.use(
   cors({
     origin: true,
     credentials: true,
   })
 );
-app.use(express.json({ limit: '10mb' }));
-app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+app.use(express.json({ limit: '1mb' }));
+app.use(express.urlencoded({ extended: true, limit: '1mb' }));
 app.use(cookieParser());
-app.use(express.static(path.join(__dirname, "public")));
+app.use(express.static(path.join(__dirname, "public"), {
+  maxAge: isProduction ? '7d' : 0,
+  etag: true
+}));
 
 // ============================================
 // Multer setup for profile image upload
@@ -513,15 +213,15 @@ const connectDB = async (retries = 5) => {
         serverSelectionTimeoutMS: 5000,
         socketTimeoutMS: 45000,
       });
-      console.log("✅ MongoDB Atlas Connected Successfully...");
+      console.log("âœ… MongoDB Atlas Connected Successfully...");
       return;
     } catch (error) {
-      console.error(`❌ MongoDB Connection Attempt ${i + 1} Failed:`, error.message);
+      console.error(`âŒ MongoDB Connection Attempt ${i + 1} Failed:`, error.message);
       if (i < retries - 1) {
         console.log(`Retrying in 5 seconds...`);
         await new Promise(resolve => setTimeout(resolve, 5000));
       } else {
-        console.error("❌ Could not connect to MongoDB after multiple attempts");
+        console.error("âŒ Could not connect to MongoDB after multiple attempts");
         if (isProduction) {
           process.exit(1);
         }
@@ -532,11 +232,11 @@ const connectDB = async (retries = 5) => {
 
 // MongoDB connection event handlers (PRODUCTION ENHANCEMENT)
 mongoose.connection.on('disconnected', () => {
-  console.log('⚠️ MongoDB disconnected. Attempting to reconnect...');
+  console.log('âš ï¸ MongoDB disconnected. Attempting to reconnect...');
 });
 
 mongoose.connection.on('error', (err) => {
-  console.error('❌ MongoDB connection error:', err);
+  console.error('âŒ MongoDB connection error:', err);
 });
 
 // Connect to database
@@ -594,7 +294,7 @@ app.get("/health", (req, res) => {
   try {
     res.status(200).json(healthcheck);
   } catch (error) {
-    healthcheck.message = error.message;
+    healthcheck.message = isProduction ? 'Service unavailable' : error.message;
     res.status(503).json(healthcheck);
   }
 });
@@ -631,7 +331,7 @@ app.get("/contacts", authenticateToken, async (req, res) => {
       .limit(100);
     res.json(contacts);
   } catch (err) {
-    console.error("❌ Error fetching contacts:", err);
+    console.error("âŒ Error fetching contacts:", err);
     res.status(500).json({ message: "Error fetching contacts" });
   }
 });
@@ -666,7 +366,7 @@ app.get("/profile", async (req, res) => {
         profilePic: { data: imgData, contentType: "image/png" },
       });
       profile = await newProfile.save();
-      console.log("✅ Local profile image auto-saved to MongoDB Atlas.");
+      console.log("âœ… Local profile image auto-saved to MongoDB Atlas.");
     }
 
     if (!profile.profilePic || !profile.profilePic.data) {
@@ -680,12 +380,12 @@ app.get("/profile", async (req, res) => {
     });
     res.send(profile.profilePic.data);
   } catch (err) {
-    console.error("❌ Error fetching profile:", err);
+    console.error("âŒ Error fetching profile:", err);
     res.status(500).json({ message: "Failed to fetch profile" });
   }
 });
 // ============================================
-// ✅ Get Profile Metadata (Secure, Admin-only)
+// âœ… Get Profile Metadata (Secure, Admin-only)
 // ============================================
 app.get("/profile/meta", authenticateToken, async (req, res) => {
   try {
@@ -704,7 +404,7 @@ app.get("/profile/meta", authenticateToken, async (req, res) => {
       created_at: profile.created_at,
     });
   } catch (err) {
-    console.error("❌ Error fetching profile metadata:", err);
+    console.error("âŒ Error fetching profile metadata:", err);
     res.status(500).json({ message: "Failed to fetch profile metadata" });
   }
 });
@@ -721,7 +421,7 @@ app.post("/upload-profile", authenticateToken, upload.single('profilePic'), asyn
     // Log admin user who uploaded (from token)
     const adminEmail = req.user?.email || "unknown";
 
-    console.log(`📸 Admin (${adminEmail}) uploaded profile: ${req.file.originalname}`);
+    console.log(`ðŸ“¸ Admin (${adminEmail}) uploaded profile: ${req.file.originalname}`);
 
     // compress + convert to webp (max width 800)
     const compressedBuffer = await sharp(req.file.buffer)
@@ -740,11 +440,11 @@ app.post("/upload-profile", authenticateToken, upload.single('profilePic'), asyn
     });
     await newProfile.save();
 
-    console.log("✅ Profile uploaded, optimized and saved to MongoDB.");
+    console.log("âœ… Profile uploaded, optimized and saved to MongoDB.");
 
     return res.status(200).json({ success: true, message: "Profile uploaded successfully" });
   } catch (err) {
-    console.error("❌ Error uploading profile:", err);
+    console.error("âŒ Error uploading profile:", err);
     // Multer file-size error handling
     if (err.code === "LIMIT_FILE_SIZE") {
       return res.status(413).json({ success: false, message: "File too large. Max 10MB allowed." });
@@ -757,7 +457,7 @@ app.post("/upload-profile", authenticateToken, upload.single('profilePic'), asyn
 // Save contact (MongoDB + Real-time) - Direct to database only
 // ============================================
 app.post("/save", async (req, res) => {
-  console.log('📬 Contact form submission received');
+  console.log('ðŸ“¬ Contact form submission received');
   console.log('Request body:', req.body);
   console.log('Request headers:', req.headers);
   
@@ -765,7 +465,7 @@ app.post("/save", async (req, res) => {
   
   // Validation
   if (!name || !email || !message) {
-    console.log('❌ Validation failed: Missing required fields');
+    console.log('âŒ Validation failed: Missing required fields');
     return res.status(400).json({ 
       success: false,
       message: "All fields are required." 
@@ -775,7 +475,7 @@ app.post("/save", async (req, res) => {
   // Email validation
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!emailRegex.test(email)) {
-    console.log('❌ Validation failed: Invalid email format');
+    console.log('âŒ Validation failed: Invalid email format');
     return res.status(400).json({ 
       success: false,
       message: "Invalid email format." 
@@ -790,7 +490,7 @@ app.post("/save", async (req, res) => {
       message: message.trim() 
     });
 
-    console.log('✅ Contact saved to MongoDB with ID:', newContact._id);
+    console.log('âœ… Contact saved to MongoDB with ID:', newContact._id);
 
     // Get updated contacts list
     const contacts = await MongoContact.find()
@@ -799,7 +499,7 @@ app.post("/save", async (req, res) => {
       .limit(100);
     
     // Broadcast to Socket.IO clients
-    console.log('📡 Broadcasting update to Socket.IO clients');
+    console.log('ðŸ“¡ Broadcasting update to Socket.IO clients');
     io.emit("contacts_update", contacts);
 
     // Send success response
@@ -808,9 +508,9 @@ app.post("/save", async (req, res) => {
       message: "Message sent successfully!" 
     });
     
-    console.log('✅ Response sent successfully');
+    console.log('âœ… Response sent successfully');
   } catch (err) {
-    console.error("❌ Error saving contact:", err);
+    console.error("âŒ Error saving contact:", err);
     console.error("Error details:", err.message);
     console.error("Error stack:", err.stack);
     
@@ -825,7 +525,7 @@ app.post("/save", async (req, res) => {
 // Socket.IO Live Updates
 // ============================================
 io.on("connection", async (socket) => {
-  console.log("🔌 New client connected:", socket.id);
+  console.log("ðŸ”Œ New client connected:", socket.id);
   try {
     const contacts = await MongoContact.find()
       .select('-__v')
@@ -833,11 +533,11 @@ io.on("connection", async (socket) => {
       .limit(100);
     socket.emit("contacts_update", contacts);
   } catch (err) {
-    console.error("❌ Error sending contacts via socket:", err);
+    console.error("âŒ Error sending contacts via socket:", err);
     socket.emit("error", { message: "Failed to load contacts" });
   }
 
-  socket.on("disconnect", () => console.log("❌ Client disconnected:", socket.id));
+  socket.on("disconnect", () => console.log("âŒ Client disconnected:", socket.id));
 });
 
 // ============================================
@@ -847,7 +547,7 @@ try {
   const authRoutes = require("./routes/auth");
   app.use("/auth", authRoutes);
 } catch (err) {
-  console.error("⚠️ Failed to load auth routes:", err.message);
+  console.error("âš ï¸ Failed to load auth routes:", err.message);
   console.error("Make sure auth.js exists in the /routes folder");
 }
 
@@ -859,7 +559,7 @@ app.get("/admin/contacts", authenticateToken, async (req, res) => {
       .sort({ created_at: -1 });
     res.json(contacts);
   } catch (err) {
-    console.error("❌ Error fetching admin contacts:", err);
+    console.error("âŒ Error fetching admin contacts:", err);
     res.status(500).json({ message: "Error fetching contacts" });
   }
 });
@@ -875,7 +575,7 @@ app.use((req, res) => {
 // Global Error Handler (PRODUCTION ENHANCEMENT)
 // ============================================
 app.use((err, req, res, next) => {
-  console.error("❌ Global error:", err.stack);
+  console.error("âŒ Global error:", err.stack);
   
   res.status(err.status || 500).json({
     message: isProduction ? "Internal server error" : err.message,
@@ -887,23 +587,23 @@ app.use((err, req, res, next) => {
 // Graceful Shutdown (PRODUCTION ENHANCEMENT)
 // ============================================
 const gracefulShutdown = async (signal) => {
-  console.log(`\n⚠️ ${signal} received. Starting graceful shutdown...`);
+  console.log(`\nâš ï¸ ${signal} received. Starting graceful shutdown...`);
   
   server.close(async () => {
-    console.log("✅ HTTP server closed");
+    console.log("âœ… HTTP server closed");
     
     try {
       await mongoose.connection.close();
-      console.log("✅ MongoDB connection closed");
+      console.log("âœ… MongoDB connection closed");
       process.exit(0);
     } catch (err) {
-      console.error("❌ Error during shutdown:", err);
+      console.error("âŒ Error during shutdown:", err);
       process.exit(1);
     }
   });
   
   setTimeout(() => {
-    console.error("⚠️ Forced shutdown after timeout");
+    console.error("âš ï¸ Forced shutdown after timeout");
     process.exit(1);
   }, 30000);
 };
@@ -913,7 +613,7 @@ process.on("SIGINT", () => gracefulShutdown("SIGINT"));
 
 // Unhandled rejection handler (PRODUCTION ENHANCEMENT)
 process.on("unhandledRejection", (reason, promise) => {
-  console.error("❌ Unhandled Rejection at:", promise, "reason:", reason);
+  console.error("âŒ Unhandled Rejection at:", promise, "reason:", reason);
   if (!isProduction) {
     process.exit(1);
   }
@@ -924,15 +624,15 @@ process.on("unhandledRejection", (reason, promise) => {
 // ============================================
 server
   .listen(PORT, '0.0.0.0', () => {
-    console.log(`✅ Server running in ${NODE_ENV} mode at http://localhost:${PORT}`);
-    console.log(`✅ MongoDB: ${mongoose.connection.readyState === 1 ? 'Connected' : 'Disconnected'}`);
+    console.log(`âœ… Server running in ${NODE_ENV} mode at http://localhost:${PORT}`);
+    console.log(`âœ… MongoDB: ${mongoose.connection.readyState === 1 ? 'Connected' : 'Disconnected'}`);
   })
   .on("error", (err) => {
     if (err.code === "EADDRINUSE") {
-      console.warn(`⚠️ Port ${PORT} in use, retrying on port ${PORT + 1}...`);
+      console.warn(`âš ï¸ Port ${PORT} in use, retrying on port ${PORT + 1}...`);
       server.listen(PORT + 1, '0.0.0.0');
     } else {
-      console.error("❌ Server startup error:", err);
+      console.error("âŒ Server startup error:", err);
       process.exit(1);
     }
   });
