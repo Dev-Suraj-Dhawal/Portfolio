@@ -14,12 +14,21 @@ const router = express.Router();
  */
 router.post('/login', async (req, res) => {
   try {
-    const { email, password } = req.body;
+    const { email, password } = req.body || {};
 
-    if (!email || !password)
-      return res.status(400).json({ message: 'Email and password required' });
+    if (
+      typeof email !== 'string' ||
+      typeof password !== 'string' ||
+      !email.trim() ||
+      !password ||
+      email.length > 254 ||
+      password.length > 128
+    ) {
+      return res.status(400).json({ message: 'Valid email and password required' });
+    }
 
-    const admin = await AdminMongo.findOne({ email });
+    const normalizedEmail = email.trim().toLowerCase();
+    const admin = await AdminMongo.findOne({ email: normalizedEmail });
     if (!admin) return res.status(401).json({ message: 'Invalid credentials' });
 
     const match = await bcrypt.compare(password, admin.password_hash);
@@ -63,7 +72,7 @@ router.get('/verify', (req, res) => {
 
   jwt.verify(token, process.env.JWT_SECRET, (err, payload) => {
     if (err) return res.status(403).json({ valid: false });
-    res.json({ valid: true, user: payload });
+    res.json({ valid: true, user: { id: payload.id, email: payload.email } });
   });
 });
 
