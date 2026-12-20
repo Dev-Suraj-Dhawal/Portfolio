@@ -743,18 +743,17 @@ document.addEventListener('DOMContentLoaded', async function () {
 
 
                     const linkElement = document.getElementById('modalLink');
-
-                    const url = p.website ? p.website : (p.link || '#'); // Priority: Website, then Link/GitHub
-
-
-
-                    linkElement.href = url;
-
-
-
-                    // Set the target attribute to ensure it opens in a new tab
-
+                    const rawUrl = p.website || p.link || '#';
+                    let safeUrl = '#';
+                    try {
+                        const parsed = new URL(rawUrl, window.location.origin);
+                        if (parsed.protocol === 'http:' || parsed.protocol === 'https:') safeUrl = parsed.href;
+                    } catch (_) {
+                        safeUrl = '#';
+                    }
+                    linkElement.href = safeUrl;
                     linkElement.setAttribute('target', '_blank');
+                    linkElement.setAttribute('rel', 'noopener noreferrer');
 
                     modal.classList.remove('hidden');
 
