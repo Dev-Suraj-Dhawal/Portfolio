@@ -167,6 +167,11 @@ The admin system uses:
 - `password_hash` - Hashed password
 - `created_at` - Timestamp
 
+## 🔄 CI/CD & Live Site
+
+- **Live Portfolio**: [surajdhawal.com.np](https://surajdhawal.com.np)
+- **Pipeline**: Automated via GitHub Actions ([ci-cd.yml](.github/workflows/ci-cd.yml)) — runs `npm ci`, backend syntax checks (`node --check`), CSS production builds (`npm run build`), and asset verification before deploying to Vercel.
+
 ## 🤝 Contributing
 
 1. Fork the repository
