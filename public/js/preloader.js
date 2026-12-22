@@ -145,7 +145,11 @@ document.addEventListener("DOMContentLoaded", () => {
     // 5. PROGRESS COUNTER & FINAL REVEAL
     // =========================================
     let progress = 0;
+    let progressTimer = null;
+    let booted = false;
+
     function updateProgress() {
+        if (booted) return;
         if (progress < 100) {
             const chunk = Math.random() > 0.8 ? Math.random() * 12 : Math.random() * 2.5;
             progress += chunk;
@@ -160,7 +164,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
             
             progressBar.style.width = currentInt + "%";
-            setTimeout(updateProgress, Math.random() * 80 + 40);
+            progressTimer = setTimeout(updateProgress, Math.random() * 80 + 40);
         } else {
             finalizeBoot();
         }
@@ -168,15 +172,35 @@ document.addEventListener("DOMContentLoaded", () => {
     updateProgress();
 
     // =========================================
-    // 6. SHUTDOWN & PORTFOLIO INITIATION
+    // 6. SHUTDOWN & PORTFOLIO INITIATION (plus instant skip)
     // =========================================
-    function finalizeBoot() {
+    function cleanupPreloader() {
+        booted = true;
         clearInterval(hudInterval);
+        clearTimeout(progressTimer);
         if (matrixRafId) {
             cancelAnimationFrame(matrixRafId);
             matrixRafId = null;
         }
         window.removeEventListener('resize', sizeMatrix);
+        window.removeEventListener('keydown', onSkipKey);
+        preloader.removeEventListener('click', skipBoot);
+    }
+
+    function skipBoot() {
+        if (booted) return;
+        cleanupPreloader();
+        preloader.style.display = "none";
+        document.body.classList.remove("overflow-hidden");
+    }
+
+    function onSkipKey(e) {
+        if (e.key === 'Escape') skipBoot();
+    }
+
+    function finalizeBoot() {
+        if (booted) return;
+        cleanupPreloader();
 
         scrambleText.classList.remove("glitch-text", "active");
         scrambleText.classList.add("text-white", "drop-shadow-[0_0_20px_#fff]");
@@ -197,4 +221,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     window.addEventListener('resize', sizeMatrix);
+    window.addEventListener('keydown', onSkipKey);
+    preloader.addEventListener('click', skipBoot);
 });
