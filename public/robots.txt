@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /ven.html
+Disallow: /contacts
+Disallow: /auth/
 
 Sitemap: https://surajdhawal.com.np/sitemap.xml
